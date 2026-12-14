@@ -1,1773 +1,429 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>16400 車輛塗裝乙級技術士 — 學科模擬測驗系統</title>
-    <!-- 引入 Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Google Fonts (Noto Sans TC & Inter) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- 引入 FontAwesome 圖示庫 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
-                    },
-                    colors: {
-                        paint: {
-                            dark: '#0B1120',      // 碳黑深海藍
-                            navy: '#1E293B',      // 金屬深藍灰
-                            metallic: '#334155',  // 烤漆底漆灰
-                            silver: '#94A3B8',    // 銀粉質感灰
-                            accent: '#0284C7',    // 亮藍金油光澤
-                            amber: '#F59E0B',     // 警示/標記琥珀色
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* 自訂捲軸與烤漆微光質感 */
-        body {
-            background-color: #F1F5F9;
-            color: #0F172A;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .metallic-header {
-            background: linear-gradient(135deg, #0B1120 0%, #1E293B 55%, #0F172A 100%);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-        }
-        .paint-card {
-            background: #FFFFFF;
-            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
-            border: 1px solid #E2E8F0;
-        }
-        /* 字體放大模式支援 */
-        .font-large .q-text {
-            font-size: 1.35rem !important;
-            line-height: 1.9 !important;
-        }
-        .font-large .opt-text {
-            font-size: 1.2rem !important;
-            line-height: 1.7 !important;
-        }
-        /* 隱藏數字輸入框上下箭頭 */
-        input::-webkit-outer-spin-button,
-        input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        /* 自訂捲軸 */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F1F5F9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94A3B8;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>16400 車輛塗裝乙級技術士 — 學科單選題庫與正解閱讀系統</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 50%, #1e1b4b 100%);
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+    header .container { padding-bottom: 0; }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .subtitle { color: #e2e8f0; font-size: 0.95rem; margin: 0; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+      align-items: center;
+    }
+    button, select, input {
+      font-family: inherit;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      background: var(--panel);
+      color: var(--text);
+    }
+    button {
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    button.active {
+      background: var(--accent-2);
+      color: #052e16;
+      border-color: var(--accent-2);
+      font-weight: 700;
+    }
+    input[type="search"] {
+      flex: 1;
+      min-width: 220px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 12px; }
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      text-align: left;
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+    .opt.correct {
+      border-color: var(--accent-2);
+      background: rgba(34, 197, 94, 0.16);
+      color: #dcfce7;
+      font-weight: 600;
+    }
+    .opt.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.15);
+    }
+    .answer-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.14);
+      border-left: 4px solid var(--accent-2);
+      color: #bbf7d0;
+      font-size: 0.95rem;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .hidden { display: none; }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-sky-600 selection:text-white">
+<body>
+  <header>
+    <div class="container">
+      <h1>16400 車輛塗裝乙級技術士 — 學科單選題庫</h1>
+      <p class="subtitle">104、105、106 年度單選題共 180 題 · 支援「正解閱讀模式」與「作答練習模式」</p>
+    </div>
+  </header>
 
-    <!-- 頂部導覽列 -->
-    <header class="metallic-header text-white sticky top-0 z-40 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <!-- Logo 與標題 -->
-            <div class="flex items-center space-x-3 cursor-pointer" onclick="app.goHome()">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-inner border border-sky-300/30">
-                    <i class="fa-solid fa-spray-can-sparkles text-white text-lg"></i>
-                </div>
-                <div>
-                    <div class="flex items-center space-x-2">
-                        <span class="text-xs font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">職類代號 16400</span>
-                        <span class="hidden sm:inline-block text-xs text-slate-400">乙級技術士技能檢定</span>
-                    </div>
-                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-50">車輛塗裝學科線上測驗系統</h1>
-                </div>
-            </div>
-
-            <!-- 右側功能快捷鍵 -->
-            <div class="flex items-center space-x-2 sm:space-x-3">
-                <!-- 字體大小切換 -->
-                <button onclick="app.toggleFontSize()" id="btn-font-toggle" class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium border border-slate-600/50 transition flex items-center space-x-1.5" title="切換文字大小">
-                    <i class="fa-solid fa-text-height text-sky-400"></i>
-                    <span id="font-label">標準字體</span>
-                </button>
-                <!-- 回大廳按鈕 (非首頁顯示) -->
-                <button onclick="app.confirmGoHome()" id="btn-nav-home" class="hidden px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-rose-900/60 hover:border-rose-500/50 text-slate-200 text-xs sm:text-sm font-medium border border-slate-600/50 transition flex items-center space-x-1.5">
-                    <i class="fa-solid fa-house text-slate-300"></i>
-                    <span class="hidden sm:inline">返回大廳</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- 主內容區 -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-
-        <!-- ==========================================
-             視圖 1：首頁 / 測驗設定大廳 (HOME VIEW)
-             ========================================== -->
-        <section id="view-home" class="space-y-8 animate-fade-in">
-            <!-- 歡迎橫幅與數據總覽 -->
-            <div class="paint-card rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-hidden">
-                <div class="absolute right-0 top-0 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
-                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-                    <div class="space-y-2 max-w-2xl">
-                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-semibold">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>純單選題專版：完整收錄 104、105、106 年度單選題（共 180 題）</span>
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">16400 車輛塗裝乙級技術士 — 學科模擬測驗</h2>
-                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                            專為汽車塗裝技師與檢定考生打造（純單選題練習）。支援擬真計時模擬考、點選即時解析練習、錯題特訓與全題庫關鍵字檢索。
-                        </p>
-                    </div>
-                    <!-- 統計卡片 -->
-                    <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-                        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 text-center">
-                            <div class="text-xs text-slate-400 mb-1">單選總題數</div>
-                            <div class="text-xl sm:text-2xl font-bold text-white" id="stat-total-q">180</div>
-                        </div>
-                        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 text-center">
-                            <div class="text-xs text-slate-400 mb-1">歷史最高分</div>
-                            <div class="text-xl sm:text-2xl font-bold text-emerald-400" id="stat-best-score">--</div>
-                        </div>
-                        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 text-center">
-                            <div class="text-xs text-slate-400 mb-1">待複習錯題</div>
-                            <div class="text-xl sm:text-2xl font-bold text-amber-400" id="stat-wrong-q">0</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 四大核心模式網格 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
-                <!-- 卡片 1：模擬正式考試 -->
-                <div class="paint-card rounded-2xl p-6 flex flex-col justify-between hover:border-sky-400/60 transition">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-stopwatch"></i>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">60題單選・75分鐘・60分及格</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-2">1. 模擬正式考試（擬真計時）</h3>
-                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
-                            精選 60 題單選題進行限時測驗（滿分 100 分換算，達 60 分即 36 題以上及格），交卷後產生完整成績單與逐題解析。
-                        </p>
-                        
-                        <div class="space-y-3 mb-6">
-                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">選擇測驗卷別</label>
-                            <select id="exam-year-select" class="w-full rounded-xl border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-800 border focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none transition">
-                                <option value="random">🔥 跨年度綜合模擬考（隨機抽選 60 題單選）</option>
-                                <option value="106">106 年度 16400 乙級試題（單選第 1~60 題）</option>
-                                <option value="105">105 年度 16400 乙級試題（單選第 1~60 題）</option>
-                                <option value="104">104 年度 16400 乙級試題（單選第 1~60 題）</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button onclick="app.startExam()" class="w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white font-bold text-sm sm:text-base shadow-md shadow-sky-600/20 transition flex items-center justify-center space-x-2">
-                        <i class="fa-solid fa-play"></i>
-                        <span>開始模擬考試</span>
-                    </button>
-                </div>
-
-                <!-- 卡片 2：分年度自由練習 -->
-                <div class="paint-card rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-400/60 transition">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-bolt"></i>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-semibold">點擊即對答案・無時間壓力</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-2">2. 自由練習模式（即時解析）</h3>
-                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
-                            選擇特定年度或全題庫順序／隨機練習，點擊選項立即顯示對錯與標準解答，最適合零碎時間邊做邊背。
-                        </p>
-
-                        <div class="grid grid-cols-2 gap-3 mb-6">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1.5">選擇年度題庫</label>
-                                <select id="practice-year-select" class="w-full rounded-xl border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 border focus:border-emerald-500 outline-none">
-                                    <option value="all">全部年度 (180題)</option>
-                                    <option value="106">106 年度 (60題)</option>
-                                    <option value="105">105 年度 (60題)</option>
-                                    <option value="104">104 年度 (60題)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1.5">出題順序</label>
-                                <select id="practice-order-select" class="w-full rounded-xl border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 border focus:border-emerald-500 outline-none">
-                                    <option value="seq">依題號順序</option>
-                                    <option value="rand">隨機打亂出題</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <button onclick="app.startPractice()" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm sm:text-base shadow-md shadow-emerald-600/20 transition flex items-center justify-center space-x-2">
-                        <i class="fa-solid fa-pen-to-square"></i>
-                        <span>進入自由練習</span>
-                    </button>
-                </div>
-
-                <!-- 卡片 3：錯題特訓本 -->
-                <div class="paint-card rounded-2xl p-6 flex flex-col justify-between hover:border-amber-400/60 transition">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-bookmark"></i>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-semibold">自動本機記憶・弱點強化</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-2">3. 專屬錯題特訓本</h3>
-                        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-                            系統自動收錄您在模擬考或練習中答錯的單選題。針對不熟的觀念反覆特訓，答對或點擊「已熟練」即可移除。
-                        </p>
-                        <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 mb-5 flex items-center justify-between">
-                            <span class="text-sm font-medium text-amber-900">目前累積錯題數：</span>
-                            <span class="text-lg font-bold text-amber-700"><span id="card-wrong-count">0</span> 題</span>
-                        </div>
-                    </div>
-                    <div class="flex space-x-3">
-                        <button onclick="app.startWrongReview()" id="btn-start-wrong" class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md shadow-amber-500/20 transition flex items-center justify-center space-x-2">
-                            <i class="fa-solid fa-rotate-right"></i>
-                            <span>一鍵錯題特訓</span>
-                        </button>
-                        <button onclick="app.openWrongManager()" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition" title="管理錯題清單">
-                            <i class="fa-solid fa-list-check"></i> 管理
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 卡片 4：全題庫瀏覽與關鍵字搜尋 -->
-                <div class="paint-card rounded-2xl p-6 flex flex-col justify-between hover:border-indigo-400/60 transition">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-magnifying-glass"></i>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-semibold">考前速查・可切換隱藏解答</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-2">4. 全題庫瀏覽與關鍵字搜尋</h3>
-                        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-                            輸入專業術語（如「砂紙」、「銀粉」、「補土」、「針孔」、「噴槍」、「稀釋」）即時篩選 180 題單選題與標準答案。
-                        </p>
-                        <!-- 熱門關鍵字快捷標籤 -->
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <span class="text-xs text-slate-400 py-1">熱門搜尋：</span>
-                            <button onclick="app.openSearchWithKeyword('砂紙')" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 transition">砂紙</button>
-                            <button onclick="app.openSearchWithKeyword('銀粉')" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 transition">銀粉</button>
-                            <button onclick="app.openSearchWithKeyword('補土')" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 transition">補土</button>
-                            <button onclick="app.openSearchWithKeyword('針孔')" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 transition">針孔</button>
-                            <button onclick="app.openSearchWithKeyword('噴槍')" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-slate-600 transition">噴槍</button>
-                        </div>
-                    </div>
-                    <button onclick="app.openSearchView()" class="w-full py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-600/20 transition flex items-center justify-center space-x-2">
-                        <i class="fa-solid fa-book-open"></i>
-                        <span>瀏覽全題庫與搜尋</span>
-                    </button>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ==========================================
-             視圖 2：測驗作答介面 (QUIZ / EXAM VIEW)
-             ========================================== -->
-        <section id="view-quiz" class="hidden space-y-5">
-            <!-- 頂部作答狀態列 -->
-            <div class="paint-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex items-center space-x-3">
-                    <span id="quiz-mode-badge" class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs sm:text-sm font-bold">模擬考試</span>
-                    <div class="text-sm font-semibold text-slate-700">
-                        已答：<span id="quiz-progress-text" class="text-sky-600 font-bold">0 / 60</span>
-                    </div>
-                </div>
-
-                <!-- 進度條 (桌面版顯示於中間) -->
-                <div class="hidden md:block flex-grow max-w-md mx-4">
-                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
-                        <div id="quiz-progress-bar" class="bg-sky-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-                    </div>
-                </div>
-
-                <div class="flex items-center space-x-3 ml-auto md:ml-0">
-                    <!-- 自動跳下一題開關 (僅模擬考顯示) -->
-                    <label id="auto-next-wrapper" class="hidden sm:flex items-center space-x-1.5 text-xs font-semibold text-slate-600 cursor-pointer bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 select-none">
-                        <input type="checkbox" id="chk-auto-next" checked class="rounded text-sky-600 focus:ring-sky-500">
-                        <span>選後自動跳題</span>
-                    </label>
-
-                    <!-- 倒數計時器 (僅模擬考顯示) -->
-                    <div id="quiz-timer-box" class="flex items-center space-x-2 px-3.5 py-1.5 rounded-xl bg-slate-900 text-amber-400 font-mono font-bold text-sm sm:text-base shadow-inner">
-                        <i class="fa-regular fa-clock"></i>
-                        <span id="quiz-timer">75:00</span>
-                    </div>
-                    <!-- 交卷 / 結束按鈕 -->
-                    <button onclick="app.promptSubmitQuiz()" id="btn-submit-quiz" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow transition flex items-center space-x-1.5">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span id="btn-submit-text">交卷計算成績</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- 左右雙欄作答區 -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                
-                <!-- 左側：題目與選項卡片 (佔 8 欄) -->
-                <div class="lg:col-span-8 space-y-4">
-                    <div class="paint-card rounded-2xl p-5 sm:p-8 relative">
-                        <!-- 題目標頭資訊 -->
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
-                            <div class="flex items-center space-x-2">
-                                <span class="text-lg sm:text-xl font-extrabold text-slate-900">第 <span id="q-current-num">1</span> 題</span>
-                                <span id="q-year-tag" class="px-2.5 py-0.5 rounded-md bg-slate-800 text-white text-xs font-bold">106年度</span>
-                            </div>
-
-                            <!-- 標記與錯題移除按鈕 -->
-                            <div class="flex items-center space-x-2">
-                                <button onclick="app.removeCurrentFromWrongBook()" id="btn-remove-wrong" class="hidden px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition flex items-center space-x-1">
-                                    <i class="fa-solid fa-check"></i>
-                                    <span>已熟練移除</span>
-                                </button>
-                                <button onclick="app.toggleFlagCurrent()" id="btn-flag-q" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs font-bold transition flex items-center space-x-1.5">
-                                    <i class="fa-regular fa-flag"></i>
-                                    <span>標記此題</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- 題幹文字 -->
-                        <div id="q-stem" class="q-text text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6 select-text">
-                            載入題目中...
-                        </div>
-
-                        <!-- 選項列表 -->
-                        <div id="q-options" class="space-y-3">
-                            <!-- 動態產生選項按鈕 -->
-                        </div>
-
-                        <!-- 練習模式：即時解析回饋區 -->
-                        <div id="practice-action-area" class="mt-6 pt-5 border-t border-slate-100 hidden">
-                            <!-- 即時結果提示框 -->
-                            <div id="practice-feedback" class="hidden p-4 rounded-xl border">
-                                <!-- 動態填入對錯與標準答案 -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 底部上一題 / 下一題導航列 -->
-                    <div class="flex items-center justify-between gap-3">
-                        <button onclick="app.prevQuestion()" id="btn-prev-q" class="flex-1 sm:flex-none px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold text-sm shadow-sm transition flex items-center justify-center space-x-2">
-                            <i class="fa-solid fa-arrow-left"></i>
-                            <span>上一題</span>
-                        </button>
-
-                        <span class="text-xs text-slate-400 hidden sm:inline">提示：可使用鍵盤 1~4 快速作答，← → 切換題目</span>
-
-                        <button onclick="app.nextQuestion()" id="btn-next-q" class="flex-1 sm:flex-none px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center space-x-2">
-                            <span>下一題</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 右側：題號導覽面板 (佔 4 欄) -->
-                <div class="lg:col-span-4 paint-card rounded-2xl p-5">
-                    <div class="flex items-center justify-between mb-3">
-                        <h4 class="font-bold text-slate-800 text-sm flex items-center space-x-2">
-                            <i class="fa-solid fa-table-cells text-sky-600"></i>
-                            <span>題號導覽卡</span>
-                        </h4>
-                        <span class="text-xs text-slate-500">點擊題號快速跳題</span>
-                    </div>
-
-                    <!-- 狀態圖例 -->
-                    <div class="flex flex-wrap gap-3 text-xs text-slate-600 mb-4 pb-3 border-b border-slate-100">
-                        <div class="flex items-center space-x-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span><span>未作答</span></div>
-                        <div class="flex items-center space-x-1"><span class="w-3 h-3 rounded bg-sky-600 inline-block"></span><span>已作答</span></div>
-                        <div class="flex items-center space-x-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span><span>答對</span></div>
-                        <div class="flex items-center space-x-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span><span>答錯</span></div>
-                        <div class="flex items-center space-x-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span><span>標記</span></div>
-                    </div>
-
-                    <!-- 題號方格容器 -->
-                    <div id="question-grid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
-                        <!-- 動態產生題號方格 -->
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ==========================================
-             視圖 3：成績分析與詳解檢視 (RESULT VIEW)
-             ========================================== -->
-        <section id="view-result" class="hidden space-y-6">
-            <!-- 成績總覽卡片 -->
-            <div class="paint-card rounded-2xl p-6 sm:p-8">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-slate-200">
-                    <div class="text-center md:text-left space-y-2">
-                        <div id="result-pass-badge" class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full text-sm font-extrabold">
-                            <!-- 動態顯示及格與否 -->
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" id="result-title">單選題測驗成績分析報告</h2>
-                        <p class="text-sm text-slate-500" id="result-subtitle">作答耗時：-- 分 -- 秒</p>
-                    </div>
-
-                    <!-- 分數大數字展示 -->
-                    <div class="flex items-center space-x-6">
-                        <div class="text-center px-6 py-4 rounded-2xl bg-slate-900 text-white shadow-lg">
-                            <div class="text-xs text-slate-400 uppercase tracking-wider mb-1">百分制換算得分</div>
-                            <div class="text-4xl sm:text-5xl font-black text-sky-400">
-                                <span id="result-score">0</span><span class="text-lg text-slate-400 font-normal"> / 100 分</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 細項統計指標 -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-6">
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <div class="text-xs text-slate-500 mb-1">測驗總題數</div>
-                        <div class="text-xl font-bold text-slate-800" id="result-total-q-stat">60 題</div>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <div class="text-xs text-slate-500 mb-1">整體答對率</div>
-                        <div class="text-xl font-bold text-sky-700" id="result-accuracy-stat">0%</div>
-                    </div>
-                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
-                        <div class="text-xs text-emerald-700 mb-1">總答對題數</div>
-                        <div class="text-xl font-bold text-emerald-700" id="result-correct-count">0 題</div>
-                    </div>
-                    <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
-                        <div class="text-xs text-rose-700 mb-1">總答錯 / 未答</div>
-                        <div class="text-xl font-bold text-rose-700" id="result-wrong-count">0 題</div>
-                    </div>
-                </div>
-
-                <!-- 操作按鈕列 -->
-                <div class="flex flex-wrap gap-3 pt-2">
-                    <button onclick="app.filterResultReview('wrong')" id="btn-filter-wrong" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-sm shadow transition">
-                        僅看錯題解析 (<span id="btn-wrong-num">0</span>)
-                    </button>
-                    <button onclick="app.filterResultReview('all')" id="btn-filter-all" class="px-5 py-2.5 rounded-xl bg-slate-200 text-slate-700 hover:bg-slate-300 font-bold text-sm transition">
-                        檢視全部試題
-                    </button>
-                    <button onclick="app.saveResultWrongsToBook()" id="btn-save-wrongs" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow transition flex items-center space-x-1.5">
-                        <i class="fa-solid fa-bookmark"></i>
-                        <span>將本次錯題加入錯題本</span>
-                    </button>
-                    <button onclick="app.goHome()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition ml-auto">
-                        返回大廳再測一次
-                    </button>
-                </div>
-            </div>
-
-            <!-- 試題逐題檢討列表 -->
-            <div id="result-review-list" class="space-y-4">
-                <!-- 動態產生檢討卡片 -->
-            </div>
-        </section>
-
-        <!-- ==========================================
-             視圖 4：全題庫瀏覽與關鍵字搜尋 (SEARCH VIEW)
-             ========================================== -->
-        <section id="view-search" class="hidden space-y-6">
-            <div class="paint-card rounded-2xl p-6">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-                    <div>
-                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">全題庫瀏覽與關鍵字檢索（180 題單選）</h2>
-                        <p class="text-sm text-slate-500">即時搜尋 104、105、106 年度所有單選試題與標準答案</p>
-                    </div>
-                    <button onclick="app.goHome()" class="self-start md:self-auto px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-                        <i class="fa-solid fa-arrow-left mr-1"></i> 返回大廳
-                    </button>
-                </div>
-
-                <!-- 搜尋與篩選列 -->
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                    <div class="sm:col-span-6 relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                        <input type="text" id="search-input" oninput="app.renderSearchList()" placeholder="輸入關鍵字搜尋題目或選項（如：砂紙、銀粉、補土...）" class="w-full pl-11 pr-10 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm font-medium">
-                        <button onclick="document.getElementById('search-input').value=''; app.renderSearchList();" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-                            <i class="fa-solid fa-circle-xmark"></i>
-                        </button>
-                    </div>
-                    <div class="sm:col-span-3">
-                        <select id="search-year-filter" onchange="app.renderSearchList()" class="w-full py-3 px-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium outline-none">
-                            <option value="all">所有年度 (104-106共180題)</option>
-                            <option value="106">106 年度 (60題)</option>
-                            <option value="105">105 年度 (60題)</option>
-                            <option value="104">104 年度 (60題)</option>
-                        </select>
-                    </div>
-                    <div class="sm:col-span-3">
-                        <button onclick="app.toggleSearchAnswers()" id="btn-toggle-search-ans" class="w-full py-3 px-3 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-sm font-bold transition flex items-center justify-center space-x-2">
-                            <i class="fa-solid fa-eye"></i>
-                            <span>顯示標準解答</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
-                    <span>共找到 <strong id="search-result-count" class="text-indigo-600 text-sm">180</strong> 筆符合的單選題</span>
-                    <span id="search-ans-hint">綠色標示為標準正確答案（可點擊右上按鈕隱藏解答進行自我背誦）</span>
-                </div>
-            </div>
-
-            <!-- 搜尋結果列表 -->
-            <div id="search-results-container" class="space-y-4">
-                <!-- 動態產生題目卡片 -->
-            </div>
-        </section>
-
-        <!-- ==========================================
-             視圖 5：錯題管理視窗 (WRONG BOOK MANAGER)
-             ========================================== -->
-        <section id="view-wrong-manager" class="hidden space-y-6">
-            <div class="paint-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">專屬錯題本管理</h2>
-                    <p class="text-sm text-slate-500">共累積 <span id="manager-wrong-count" class="font-bold text-amber-600">0</span> 題單選錯題，您可單獨移除已熟練的題目或全部重練</p>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="app.startWrongReview()" id="btn-manager-practice" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow transition">
-                        <i class="fa-solid fa-play mr-1"></i> 重練全部錯題
-                    </button>
-                    <button onclick="app.clearAllWrongBook()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-sm transition">
-                        清空錯題本
-                    </button>
-                    <button onclick="app.goHome()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-                        返回大廳
-                    </button>
-                </div>
-            </div>
-
-            <div id="wrong-manager-list" class="space-y-4">
-                <!-- 動態產生錯題清單 -->
-            </div>
-        </section>
-
-    </main>
-
-    <!-- 頁尾 -->
-    <footer class="bg-slate-900 text-slate-400 py-6 mt-12 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs gap-2">
-            <div>16400 車輛塗裝乙級技術士技能檢定 — 學科單選題模擬測驗系統</div>
-            <div>題庫來源：勞動部勞動力發展署技能檢定中心（104、105、106年度單選試題共 180 題）</div>
-        </div>
-    </footer>
-
-    <!-- 自訂確認 / 提示對話框 (取代原生 alert / confirm) -->
-    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
-            <div class="flex items-center space-x-3 mb-3">
-                <div id="modal-icon" class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
-                    <i class="fa-solid fa-circle-exclamation"></i>
-                </div>
-                <h3 id="modal-title" class="text-lg font-bold text-slate-900">提示訊息</h3>
-            </div>
-            <p id="modal-body" class="text-sm text-slate-600 leading-relaxed mb-6">確認執行此操作？</p>
-            <div class="flex justify-end space-x-3">
-                <button id="modal-cancel-btn" onclick="app.closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">取消</button>
-                <button id="modal-confirm-btn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow transition">確定</button>
-            </div>
-        </div>
+  <main class="container">
+    <div class="toolbar">
+      <button id="btnReadMode" class="primary active" onclick="setMode('read')">正解閱讀模式（直接看答案）</button>
+      <button id="btnQuizMode" onclick="setMode('quiz')">作答練習模式</button>
+      <select id="yearFilter" onchange="render()">
+        <option value="ALL">全部年度（180 題）</option>
+        <option value="104">104 年度（60 題）</option>
+        <option value="105">105 年度（60 題）</option>
+        <option value="106">106 年度（60 題）</option>
+      </select>
+      <input id="searchInput" type="search" placeholder="搜尋題目關鍵字或答案..." oninput="render()" />
     </div>
 
-    <!-- 右下角 Toast 輕提示 -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
-
-    <!-- ==========================================
-         JavaScript 完整題庫資料與應用程式邏輯
-         ========================================== -->
-    <script>
-        /**
-         * 16400 車輛塗裝乙級技術士完整單選題庫資料 (104、105、106年度，共 180 題)
-         * 資料格式說明：
-         * id: 唯一識別碼 (例: "104-1")
-         * year: 年度 ("104" | "105" | "106")
-         * num: 題號 (1~60)
-         * q: 題幹文字 (已全面修正 PDF OCR 誤植與排版)
-         * options: 陣列 [選項1, 選項2, 選項3, 選項4]
-         * ans: 正確答案編號 (1~4)
-         */
-        const QUESTION_BANK = [
-            // ================= 104 年度單選題 (1~60) =================
-            { id: "104-1", year: "104", num: 1, q: "耐水砂紙是用經何種材料處理的紙當基材？", options: ["透明拉卡塗料", "生漆", "油性凡立水", "乾性油"], ans: 3 },
-            { id: "104-2", year: "104", num: 2, q: "各種波長的顏色稱為？", options: ["明度", "補色", "色相", "彩度"], ans: 3 },
-            { id: "104-3", year: "104", num: 3, q: "噴塗時，間隔時間或靜置時間須充足，是為了避免發生？", options: ["氣泡", "砂痕", "針孔", "乾燥異常"], ans: 3 },
-            { id: "104-4", year: "104", num: 4, q: "利用外界的自然風力及室內外的溫度差異原理達到換氣目的，稱為？", options: ["自然換氣", "密閉設備", "局部排氣裝置", "整體換氣裝置"], ans: 1 },
-            { id: "104-5", year: "104", num: 5, q: "烤漆金油噴塗（20℃時）後，需靜置時間為多少再進行烘烤作業最為恰當？", options: ["10~20分鐘", "0~5分鐘", "5~10分鐘", "30~40分鐘"], ans: 1 },
-            { id: "104-6", year: "104", num: 6, q: "底漆塗膜會發生裂紋之原因為？", options: ["塗料黏度太低", "底材乾燥不良", "噴塗壓力太高", "塗料黏度太高"], ans: 2 },
-            { id: "104-7", year: "104", num: 7, q: "噴槍移動過快會造成？", options: ["流漆", "針孔", "塗膜過薄", "起泡"], ans: 3 },
-            { id: "104-8", year: "104", num: 8, q: "除了塗料品質因素外，以下何種對塗膜品質影響最大？", options: ["稀釋", "噴塗工具", "膜厚", "表面處理"], ans: 4 },
-            { id: "104-9", year: "104", num: 9, q: "最適於汽車量產塗裝用的噴槍型式為？", options: ["壓送式", "吸上式", "旋風式", "重力式"], ans: 1 },
-            { id: "104-10", year: "104", num: 10, q: "研磨補土時，選用砂紙的順序，最佳為？", options: ["#120 → #240 → #180 → #320", "#240 → #180 → #120 → #320", "#320 → #240 → #180 → #120", "#120 → #180 → #240 → #320"], ans: 4 },
-            { id: "104-11", year: "104", num: 11, q: "氯化橡膠漆的何種性質良好？", options: ["耐熱性", "耐酸性", "耐松節油", "耐溶劑性"], ans: 2 },
-            { id: "104-12", year: "104", num: 12, q: "下列何者是有機溶劑中毒進入人體之主要途徑？", options: ["消化器官", "呼吸器官", "眼睛", "皮膚"], ans: 2 },
-            { id: "104-13", year: "104", num: 13, q: "具有後退性與收縮深遠性的顏色是？", options: ["暖色", "冷色", "中性色", "淺色"], ans: 2 },
-            { id: "104-14", year: "104", num: 14, q: "塗料中色母群中重量最重的色母較有可能是？", options: ["綠色", "黃色", "白色", "紅色"], ans: 3 },
-            { id: "104-15", year: "104", num: 15, q: "目視法調色對色時的最佳自然光時間是？", options: ["早上", "日出三小時後，日落三小時前", "中午", "早上8:30~下午5:30"], ans: 2 },
-            { id: "104-16", year: "104", num: 16, q: "危害物圖示之象徵符號為骷髏與兩根交叉腿骨，表示是？", options: ["腐蝕性", "有毒性", "禁水性", "易燃性"], ans: 2 },
-            { id: "104-17", year: "104", num: 17, q: "噴槍的空氣罩堵住可用何種工具清理？", options: ["小刀", "鐵片", "木籤", "鋼絲"], ans: 3 },
-            { id: "104-18", year: "104", num: 18, q: "磁力式測膜計可用於何種底材？", options: ["木材", "橡膠", "混凝土", "鋼鐵表面"], ans: 4 },
-            { id: "104-19", year: "104", num: 19, q: "下列何者是聚氨基甲酸酯系塗料硬化劑的主要成份？", options: ["三聚氰胺", "異氰酸酯", "聚丙烯酸酯", "聚酯"], ans: 2 },
-            { id: "104-20", year: "104", num: 20, q: "顏料製造原料採石油合成物稱為？", options: ["防毒顏料", "溶劑顏料", "無機顏料", "有機顏料"], ans: 4 },
-            { id: "104-21", year: "104", num: 21, q: "靜置時間不充足時，突然高溫加熱時，可能會產生？", options: ["起痱子", "流漆", "橘皮", "漆花"], ans: 1 },
-            { id: "104-22", year: "104", num: 22, q: "福特四號黏度杯是內容積多少的圓筒型容器？", options: ["50ml", "500ml", "100ml", "1000ml"], ans: 3 },
-            { id: "104-23", year: "104", num: 23, q: "整車外表塗裝依順序應先噴塗何處以減少漆塵污染？", options: ["右前葉", "左前葉", "引擎蓋", "車頂"], ans: 4 },
-            { id: "104-24", year: "104", num: 24, q: "為了使噴烤房之空氣流暢，並有效排出塗裝時之廢氣，其進、排氣之空氣壓力之調整應為？", options: ["排氣壓力比進氣壓力大", "進氣壓力比排氣壓力小", "進氣壓力比排氣壓力大", "進氣壓力與排氣壓力相等"], ans: 3 },
-            { id: "104-25", year: "104", num: 25, q: "在物理性的底材前處理中，如以機械作用的方式來進行，則以下列何種方法較常用且效果較好？", options: ["鋼絲絨研磨", "砂輪機研磨", "鋼刷研磨", "噴砂撞擊"], ans: 4 },
-            { id: "104-26", year: "104", num: 26, q: "下列的行業中何者是服務業？", options: ["印刷業", "造林業", "汽車維修業", "營造業"], ans: 3 },
-            { id: "104-27", year: "104", num: 27, q: "一般車輛塗裝補修用的傳統式噴槍之噴塗空氣壓力為？", options: ["0.1~1.0kg/cm²", "4.1kg/cm²以上", "2.1~4.0kg/cm²", "1.1~2.0kg/cm²"], ans: 3 },
-            { id: "104-28", year: "104", num: 28, q: "聚胺酯塗料如果加入硝化纖維素塗料溶劑會發生？", options: ["小氣泡與針孔", "白化", "橘子皮", "高光澤"], ans: 1 },
-            { id: "104-29", year: "104", num: 29, q: "苯對人體危害主要在？", options: ["胃", "腦", "肝", "造血功能"], ans: 4 },
-            { id: "104-30", year: "104", num: 30, q: "塗料的吐出量是由下列何者的開度來控制？", options: ["噴嘴與氣帽", "噴幅與空氣壓力", "針閥與噴嘴", "噴幅與氣帽"], ans: 3 },
-            { id: "104-31", year: "104", num: 31, q: "彎曲面錯誤的補土研磨為？", options: ["彎曲面的完工品質是不需講究的", "車身線研磨是最重要的", "研磨時，記住彎曲表面的外形進行研磨", "須小心車身線的邊緣不要過度研磨"], ans: 1 },
-            { id: "104-32", year: "104", num: 32, q: "熱硬化氨基醇酸中塗漆，它的硬化劑是？", options: ["異氰酸酯", "氨", "以熱為促媒", "丙烯酸"], ans: 3 },
-            { id: "104-33", year: "104", num: 33, q: "噴塗面漆前之乾研磨一般選用何種砂紙？", options: ["#1000~#1200", "#320~#600", "#180~#240", "#80~#120"], ans: 2 },
-            { id: "104-34", year: "104", num: 34, q: "米燭光（Lux）是量測何者的單位？", options: ["噪音", "高溫", "振動", "照度"], ans: 4 },
-            { id: "104-35", year: "104", num: 35, q: "揮發氧化聚合物乾燥至塗料之塗膜形成成份，是與空氣中的何種氣體進行架橋作用而發生聚合反應？", options: ["氫", "氧", "氮", "氬"], ans: 2 },
-            { id: "104-36", year: "104", num: 36, q: "分貝（dBA）是量測何者的單位？", options: ["振動", "高溫", "噪音", "照度"], ans: 3 },
-            { id: "104-37", year: "104", num: 37, q: "不飽和聚酯補土所添加硬化劑比例高於 3% 時，易造成？", options: ["滲色", "氣孔", "密著性不良", "龜裂"], ans: 1 },
-            { id: "104-38", year: "104", num: 38, q: "如果銀粉漆乾噴法塗裝時，噴塗後的效果會？", options: ["較淺", "渾濁", "沒變化", "較深"], ans: 1 },
-            { id: "104-39", year: "104", num: 39, q: "塗膜達到何種乾燥程度是撕去遮蔽材料的最佳時機？", options: ["不粘塵乾燥", "完全硬化乾燥", "硬化乾燥", "指觸乾燥"], ans: 4 },
-            { id: "104-40", year: "104", num: 40, q: "何謂銀粉漆的正側面反射及折射之特性？", options: ["在比色時，周圍顏色會呈現混濁的現象", "兩個不同顏色，在特殊的光源下，會呈現出相同顏色的現象", "依觀看角度而呈現不同顏色明暗度的現象", "銀粉漆呈現出明亮和閃爍的現象"], ans: 3 },
-            { id: "104-41", year: "104", num: 41, q: "噴塗色漆時噴槍運行重疊差異太大塗膜表面容易產生？", options: ["條狀泛色", "髒粒", "白化現象", "橘皮現象"], ans: 1 },
-            { id: "104-42", year: "104", num: 42, q: "華氏的 32°F 應該等於攝氏？", options: ["23℃", "5℃", "0℃", "15℃"], ans: 3 },
-            { id: "104-43", year: "104", num: 43, q: "H.S 高固體塗料需噴塗幾道才可達到 50 微米？", options: ["一道", "三道", "依技術手冊施工", "二道"], ans: 3 },
-            { id: "104-44", year: "104", num: 44, q: "漆膜厚度以（μm）微米表示，1μm 等於？", options: ["百萬分之1公尺", "百萬分之1公里", "百萬分之1公分", "百萬分之1公厘"], ans: 1 },
-            { id: "104-45", year: "104", num: 45, q: "鐵材的化成處理程序是(A)脫脂(B)水洗(C)化成(D)熱水洗(E)脫水乾燥，其流程是？", options: ["A、B、C、D、E", "A、D、C、B、E", "A、E、B、C、D", "B、A、D、C、E"], ans: 1 },
-            { id: "104-46", year: "104", num: 46, q: "噴塗時如噴幅出現半月形時，下列敘述何者較有可能？", options: ["噴嘴內管（孔）道阻塞", "空氣罩之輔助（孔）道阻塞", "空氣罩之側面（孔）道阻塞", "供氣（孔）道阻塞"], ans: 3 },
-            { id: "104-47", year: "104", num: 47, q: "防蝕用途的塗料中，以何者之應用範圍最廣？", options: ["耐衝擊性塗料", "耐化學藥品性塗料", "防水性塗料", "防銹塗料"], ans: 4 },
-            { id: "104-48", year: "104", num: 48, q: "天然瓦斯在不完全燃燒條件下，產生的顏料是？", options: ["氧化鐵黑", "紅丹", "石墨", "碳黑"], ans: 4 },
-            { id: "104-49", year: "104", num: 49, q: "在去除舊漆的方法中，具有防止鋼板變形，並能去除大部分塗膜的是？", options: ["皮刀刮除", "剝漆劑", "單迴轉研磨機", "菜瓜布"], ans: 2 },
-            { id: "104-50", year: "104", num: 50, q: "履歷表的撰寫應注意？", options: ["捨短取長", "簡明扼要", "意在言外", "長篇大論"], ans: 2 },
-            { id: "104-51", year: "104", num: 51, q: "塗裝工作中最禁忌者為？", options: ["吃檳榔", "吃零食", "抽煙", "寒喧"], ans: 3 },
-            { id: "104-52", year: "104", num: 52, q: "以聚異氰酸酯為硬化劑的二液型底漆是？", options: ["環氧底漆", "伐鏽底漆", "中途底漆", "拉卡底漆"], ans: 3 },
-            { id: "104-53", year: "104", num: 53, q: "補修施工流程中，羽狀邊的研磨寬度為？", options: ["4~5公厘", "1~3公厘", "1~3公分", "4~5公分"], ans: 4 },
-            { id: "104-54", year: "104", num: 54, q: "等量黃色色母與藍色色母其所調配出來的顏色應該是？", options: ["綠色", "灰色", "紫色", "咖啡色"], ans: 1 },
-            { id: "104-55", year: "104", num: 55, q: "檢視往復式空氣壓縮機 V 皮帶之撓曲度應達到？", options: ["15~20mm", "5~10mm", "10~15mm", "5mm以下"], ans: 1 },
-            { id: "104-56", year: "104", num: 56, q: "當相對濕度超過多少以上時漆面較易發生塗膜上的缺陷？", options: ["70%", "50%", "60%", "80%"], ans: 4 },
-            { id: "104-57", year: "104", num: 57, q: "消除塗料配方中的藍色時加適量的何種色母？", options: ["棕色", "紅色", "橙色", "綠色"], ans: 3 },
-            { id: "104-58", year: "104", num: 58, q: "有機溶劑中毒預防規則規定設置之局部排氣裝置，應多久實施自動檢查一次以上？", options: ["六個月", "每三個月", "一年", "二年"], ans: 3 },
-            { id: "104-59", year: "104", num: 59, q: "大面積塗裝時，在銜接部位應在塗膜何時進行重疊噴塗以防止疊痕產生及獲得較佳附著性？", options: ["指觸乾燥前", "烘烤乾燥後", "表面硬化乾燥", "完全硬化乾燥"], ans: 1 },
-            { id: "104-60", year: "104", num: 60, q: "暖色系是指？", options: ["黃綠青", "青藍紫", "紅橙黃", "綠青紅"], ans: 3 },
-
-            // ================= 105 年度單選題 (1~60) =================
-            { id: "105-1", year: "105", num: 1, q: "塗膜層中的珍珠銀粉粒子發生泛色有些來自於？", options: ["銀粉面漆噴塗粘度太低", "銀粉面漆噴塗粘度太過高", "稀釋劑太快乾", "銀粉面漆未乾燥再加上濕噴透明漆導致"], ans: 4 },
-            { id: "105-2", year: "105", num: 2, q: "有機溶劑中毒預防規則所稱之有機溶劑作業場所，應每多久測定其濃度一次以上？", options: ["三個月", "一年", "九個月", "六個月"], ans: 4 },
-            { id: "105-3", year: "105", num: 3, q: "對於噴槍下列敘述有誤？", options: ["小保養後，應將空氣罩浸泡於香蕉水內，以免失去濕潤", "噴槍的空氣罩堵住可用木質牙籤使其暢通", "每日應實施噴槍小保養", "大保養後，應使用噴槍專用潤滑油潤滑螺絲及彈簧等部位"], ans: 1 },
-            { id: "105-4", year: "105", num: 4, q: "耐熱性較好的塗料是？", options: ["醇酸樹脂塗料", "矽樹脂塗料", "三聚氰胺樹脂塗料", "硝化纖維素塗料"], ans: 2 },
-            { id: "105-5", year: "105", num: 5, q: "色彩的鮮豔度稱為？", options: ["明度", "色相", "亮度", "彩度"], ans: 4 },
-            { id: "105-6", year: "105", num: 6, q: "若以手指頭輕輕壓在塗膜上，感覺有粘性，但未附著在塗膜上，此現象稱為？", options: ["硬化乾燥", "完全乾燥", "指觸乾燥", "沾塵乾燥"], ans: 3 },
-            { id: "105-7", year: "105", num: 7, q: "知行合一的學說是，下列何人提倡的？", options: ["屈原", "孟子", "孔子", "王陽明"], ans: 4 },
-            { id: "105-8", year: "105", num: 8, q: "聚胺酯塗料如果加入硝化纖維素塗料溶劑會發生？", options: ["小氣泡與針孔", "白化", "橘子皮", "高光澤"], ans: 1 },
-            { id: "105-9", year: "105", num: 9, q: "下列的行業中何者是服務業？", options: ["印刷業", "汽車維修業", "造林業", "營造業"], ans: 2 },
-            { id: "105-10", year: "105", num: 10, q: "補修塗料強制乾燥的溫度是？", options: ["80~120℃", "60~80℃", "120~180℃", "180~200℃"], ans: 2 },
-            { id: "105-11", year: "105", num: 11, q: "銀粉漆濕噴時，會產生何種效果？", options: ["正面較深，側面較淺", "正面較深，側面較深", "正面較淺，側面較淺", "正面較淺，側面較深"], ans: 1 },
-            { id: "105-12", year: "105", num: 12, q: "下列何者是二液型塗料？", options: ["環氧樹脂塗料", "醇酸樹脂塗料", "硝化棉纖維素塗料", "聚丙烯酸樹脂烤塗料"], ans: 1 },
-            { id: "105-13", year: "105", num: 13, q: "塗裝的主要目的是？", options: ["增加強度", "價值感", "美觀作用", "保護車體"], ans: 4 },
-            { id: "105-14", year: "105", num: 14, q: "烤漆金油噴塗（20℃時）後，需靜置時間為多久再進行烘烤作業最為恰當？", options: ["5~10分鐘", "10~20分鐘", "30~40分鐘", "0~5分鐘"], ans: 2 },
-            { id: "105-15", year: "105", num: 15, q: "在補修部位有邊緣分隔的部位時，除了必須以反貼式防塗外，必須採用下列何種方式才不致於有段差？", options: ["分段噴塗", "全面噴塗", "暈色噴塗", "集中噴塗"], ans: 3 },
-            { id: "105-16", year: "105", num: 16, q: "補土是使用下列那一種顏料製成的？", options: ["著色顏料", "體質顏料", "有機顏料", "防銹顏料"], ans: 2 },
-            { id: "105-17", year: "105", num: 17, q: "噴塗汽車的色漆塗料（DIN4）較適合黏度調整大約是？", options: ["23~26秒", "15~18秒", "19~22秒", "10~14秒"], ans: 2 },
-            { id: "105-18", year: "105", num: 18, q: "所謂色彩三原色為？", options: ["紫、黑、白", "黑、黃、藍", "紅、綠、黃", "紅、黃、藍"], ans: 4 },
-            { id: "105-19", year: "105", num: 19, q: "鐵板用鹽酸除銹應？", options: ["加熱", "在常溫", "冷卻", "加熱至80℃處理"], ans: 2 },
-            { id: "105-20", year: "105", num: 20, q: "二液型塗料是由下列何者組成？", options: ["主劑和硬化劑", "顏料與主劑", "硬化劑和溶劑", "硬化劑和顏料"], ans: 1 },
-            { id: "105-21", year: "105", num: 21, q: "天然瓦斯在不完全燃燒條件下，產生的顏料是？", options: ["氧化鐵黑", "紅丹", "碳黑", "石墨"], ans: 3 },
-            { id: "105-22", year: "105", num: 22, q: "下列何者是互補性的色母？", options: ["紅，紫", "黃，綠", "紅，藍", "紅，綠"], ans: 4 },
-            { id: "105-23", year: "105", num: 23, q: "在防塗作業上，用在雙色塗裝及圓弧部位的塗裝材料是那一種背襯？", options: ["玻璃纖維", "鋁箔", "塑膠", "紙質"], ans: 3 },
-            { id: "105-24", year: "105", num: 24, q: "塗料及塗裝過程中若發生火災大都來自何者所引起？", options: ["乾燥劑", "溶劑", "顏料", "可塑劑"], ans: 2 },
-            { id: "105-25", year: "105", num: 25, q: "塗膜的形成過程中，利用物理變化者稱為？", options: ["聚合", "架橋", "結晶", "乾燥"], ans: 4 },
-            { id: "105-26", year: "105", num: 26, q: "理想的汽車塗裝作業環境是？", options: ["溫度10℃，相對濕度80~90%", "溫度18~20℃，相對濕度65~75%", "溫度10℃，相對濕度40~50%", "溫度30℃，相對濕度80~90%"], ans: 2 },
-            { id: "105-27", year: "105", num: 27, q: "以鉛筆硬度計測試塗膜硬度時，鉛筆與塗膜的角度約成？", options: ["30°", "75°", "15°", "45°"], ans: 4 },
-            { id: "105-28", year: "105", num: 28, q: "中塗漆施工的說法下列何者為錯誤？", options: ["研磨中塗漆噴塗區域需將其邊緣磨薄", "使用400號砂紙研磨中塗漆後，可再使用600號砂紙修飾磨除砂紙痕", "因中塗漆具有整平的功能，研磨時須小心", "若有些許補土裸露出來，因為不影響品質故不必理會它"], ans: 4 },
-            { id: "105-29", year: "105", num: 29, q: "空氣壓縮機在室內使用時，吸入大氣中影響噴塗作業的不純物質，其中以何者所佔的份量最高？", options: ["二氧化碳", "油份", "灰塵", "濕氣"], ans: 4 },
-            { id: "105-30", year: "105", num: 30, q: "噴塗面漆前之乾研磨一般選用何種砂紙？", options: ["#180~#240", "#320~#600", "#1000~#1200", "#80~#120"], ans: 2 },
-            { id: "105-31", year: "105", num: 31, q: "陰天調色時，最好採用何種光源為標準？", options: ["電燈泡", "螢光燈", "日光燈", "晝光燈"], ans: 4 },
-            { id: "105-32", year: "105", num: 32, q: "車輛塗裝用的補土與硬化劑比例一般為？", options: ["1~2%", "7~8%", "2~3%", "5~6%"], ans: 3 },
-            { id: "105-33", year: "105", num: 33, q: "下列何者皆屬暖色之範圍？", options: ["黃綠藍", "紅黃藍", "紅橙紫", "紅橙黃"], ans: 4 },
-            { id: "105-34", year: "105", num: 34, q: "雙軌研磨機的偏心軸距使用順序是（mm）？", options: ["7 → 5 → 3", "7 → 3 → 5", "5 → 3 → 7", "3 → 5 → 7"], ans: 1 },
-            { id: "105-35", year: "105", num: 35, q: "防蝕用途的塗料中，以何者之應用範圍最廣？", options: ["防銹塗料", "耐化學藥品性塗料", "防水性塗料", "耐衝擊性塗料"], ans: 1 },
-            { id: "105-36", year: "105", num: 36, q: "靜電塗裝室的溫度過高時，塗膜易發生？", options: ["附著不良", "成絲狀", "垂流", "粗糙現象"], ans: 4 },
-            { id: "105-37", year: "105", num: 37, q: "具有前進性的顏色是？", options: ["冷色", "暖色", "中性色", "淺色"], ans: 2 },
-            { id: "105-38", year: "105", num: 38, q: "整車外表塗裝依順序應先噴塗何處以減少漆塵污染？", options: ["左前葉", "右前葉", "車頂", "引擎蓋"], ans: 3 },
-            { id: "105-39", year: "105", num: 39, q: "下列何者不是產生補土凹痕現象的主要原因？", options: ["舊塗膜質地太軟", "乾燥不完全", "品牌不同", "硬化劑不足"], ans: 3 },
-            { id: "105-40", year: "105", num: 40, q: "鋁粉屬於下列何種物質？", options: ["爆炸性物質", "引火性物質", "氧化性物質", "著火性物質"], ans: 4 },
-            { id: "105-41", year: "105", num: 41, q: "塗裝時發生垂流之原因之一為？", options: ["塗料噴塗吐出量太少", "塗料噴嘴口太小", "噴槍移動太快", "噴槍太接近被塗面"], ans: 4 },
-            { id: "105-42", year: "105", num: 42, q: "危害物圖示之象徵符號為火焰，火焰為黑色或白色，背景為紅色者表示是？", options: ["有毒性", "腐蝕性", "禁水性", "易燃性"], ans: 4 },
-            { id: "105-43", year: "105", num: 43, q: "不飽和聚酯塗料之催化劑與促進劑應如何存放？", options: ["可放置同一地方", "可隨時混合使用", "要分開放置通風處", "可相疊放置"], ans: 3 },
-            { id: "105-44", year: "105", num: 44, q: "紅色加白色時？", options: ["彩度降低", "明度不變", "明度下降", "彩度升高"], ans: 1 },
-            { id: "105-45", year: "105", num: 45, q: "空氣霧化型噴槍空氣罩之側（角）孔堵塞時，會發生？", options: ["噴塗斷斷續續", "噴塗塗料滴漏", "噴塗塗料霧化不良", "噴霧形狀不良現象"], ans: 4 },
-            { id: "105-46", year: "105", num: 46, q: "以下之車輛塗裝名詞何者有誤？", options: ["針孔 Pin Holing", "靜置時間 Flash Time 或 Setting Time", "掩飾噴塗 Fade Out", "失色 Orange Peel（註：Orange Peel 為橘皮）"], ans: 4 },
-            { id: "105-47", year: "105", num: 47, q: "補修作業中，有關「雙色塗裝」的敘述，下列何者為正確？", options: ["噴塗的順序必須與新車相同", "使用防塗用塑性膠帶來實施雙色分界", "當第一色指觸乾燥後，再進行噴塗第二色的防塗", "雙色塗裝的補修，並沒有特別的方法，只是重覆二次的上塗工程"], ans: 2 },
-            { id: "105-48", year: "105", num: 48, q: "口徑 1.4mm 空氣霧化型噴槍尖端應與被塗面保持距離為？", options: ["15~25公分", "5~15公分", "30~45公分", "45~60公分"], ans: 1 },
-            { id: "105-49", year: "105", num: 49, q: "下列敘述何者有誤？", options: ["黃色之互補色是藍紫色", "綠色之鄰近色是黃綠色和藍綠色", "紅色之鄰近色是黃紅色和紅紫色", "紅色的互補色是藍色"], ans: 4 },
-            { id: "105-50", year: "105", num: 50, q: "下列何種塗料導電性較高？", options: ["凡立水", "紅色漆", "透明漆", "銀粉漆"], ans: 4 },
-            { id: "105-51", year: "105", num: 51, q: "空氣霧化型噴槍的噴幅變化是以何者來調整？", options: ["噴槍噴塗開關壓鈕", "空氣罩的中心孔", "空氣流量鈕", "空氣罩的側孔"], ans: 4 },
-            { id: "105-52", year: "105", num: 52, q: "曼氏（Munsell）記號 YR 表示？", options: ["綠藍", "黃紅", "黃藍", "綠紅"], ans: 2 },
-            { id: "105-53", year: "105", num: 53, q: "塗裝作業代號 4C3B 是指？", options: ["四次清潔三次鈑金", "四次烘烤三次噴塗", "四次噴塗三次烘烤", "四進廠三次回廠"], ans: 3 },
-            { id: "105-54", year: "105", num: 54, q: "於一定溫度下雖無火種，而溶劑或塗料自然發火燃燒之最低溫度稱為？", options: ["凝固點", "發火點", "沸點", "融點"], ans: 2 },
-            { id: "105-55", year: "105", num: 55, q: "噴塗銀粉漆如果粘度太高，乾燥後色彩會？", options: ["較深", "沒變化", "渾濁", "較淺"], ans: 1 },
-            { id: "105-56", year: "105", num: 56, q: "無氣式塗裝機的噴槍與被塗物的噴塗距離是多少最適當？", options: ["80~100cm", "30~40cm", "20~30cm", "10~20cm"], ans: 2 },
-            { id: "105-57", year: "105", num: 57, q: "每一道底漆或面漆都必須要有自然乾燥時間使溶劑揮發，如因省略掉時，則很容易發生？", options: ["魚眼（火山口）", "針孔", "起霧", "橘皮"], ans: 2 },
-            { id: "105-58", year: "105", num: 58, q: "pH 值為 7 表示該物質為？", options: ["強鹼", "強酸", "中性", "弱酸"], ans: 3 },
-            { id: "105-59", year: "105", num: 59, q: "硝化纖維素屬於下列何種物質？", options: ["刺激性物質", "爆炸性物質", "致癌物質", "氧化性物質"], ans: 2 },
-            { id: "105-60", year: "105", num: 60, q: "噴塗面漆前，乾磨以何種砂紙最適當？", options: ["#120", "#400", "#80", "#240"], ans: 2 },
-
-            // ================= 106 年度單選題 (1~60) =================
-            { id: "106-1", year: "106", num: 1, q: "揮發氧化聚合物乾燥至塗料之塗膜形成成份，是與空氣中的何種氣體進行架橋作用而發生聚合反應？", options: ["氧", "氫", "氬", "氮"], ans: 1 },
-            { id: "106-2", year: "106", num: 2, q: "塗膜層中的珍珠銀粉粒子發生泛色有些來自於？", options: ["稀釋劑太快乾", "銀粉面漆噴塗粘度太低", "銀粉面漆噴塗粘度太過高", "銀粉面漆未乾燥再加上濕噴透明漆導致"], ans: 4 },
-            { id: "106-3", year: "106", num: 3, q: "H.S 高固體塗料需噴塗幾道才可達到 50 微米？", options: ["依技術手冊施工", "一道", "二道", "三道"], ans: 1 },
-            { id: "106-4", year: "106", num: 4, q: "於水性塗料之噴塗時，應特別注重？", options: ["噴烤房之大小尺寸", "空氣的流速", "噴塗壓力", "噴烤房之過濾系統"], ans: 2 },
-            { id: "106-5", year: "106", num: 5, q: "檢視往復式空氣壓縮機 V 皮帶之撓曲度應達到？", options: ["5~10mm", "5mm以下", "10~15mm", "15~20mm"], ans: 4 },
-            { id: "106-6", year: "106", num: 6, q: "有機溶劑最易傷害人體之？", options: ["心臟", "肝臟", "胃", "肺臟"], ans: 2 },
-            { id: "106-7", year: "106", num: 7, q: "下列何者為石墨色的特徵？", options: ["正面看帶微黃色側面看帶藍色調", "側面看閃爍光輝看不見可看出顏料的真實色故側面明度較正面低", "具有鑽石散發出來的光輝和立體感", "在陽光直射下會反射出特殊的光彩而在陰暗處像素色漆顏色"], ans: 4 },
-            { id: "106-8", year: "106", num: 8, q: "通風不充分之室內作業場所，係指室內對外開口面積未達底面積之？", options: ["三十分之一", "十分之一", "二十分之一", "四十分之一"], ans: 3 },
-            { id: "106-9", year: "106", num: 9, q: "刷塗比噴塗的顏色？", options: ["明亮", "沒變化", "深", "淺"], ans: 3 },
-            { id: "106-10", year: "106", num: 10, q: "夏天時誤用了寒冬使用的稀釋液時，會出現下列之何種現象？", options: ["塗膜內層無法乾燥致軟化下地", "塗膜表面白化", "塗膜垂流不易乾燥", "稀釋液揮發離去速度太慢"], ans: 2 },
-            { id: "106-11", year: "106", num: 11, q: "某鷹架公司承包某營造廠之大樓新建工程之外牆施工架組裝部分，施工時發生鷹架公司所僱勞工墜落死亡職業災害，請問依勞動基準法規定，下列對於職業災害之補償責任敘述何者正確？", options: ["應看是誰有過失時才需負責", "應全由營造廠負責", "由縣市政府負全責", "應由營造廠與鷹架公司連帶負責"], ans: 4 },
-            { id: "106-12", year: "106", num: 12, q: "空氣霧化型噴槍空氣罩內噴嘴之中心孔堵塞時，會發生？", options: ["噴塗塗料無法噴出", "噴塗塗料滴漏", "噴塗斷斷續續", "噴霧形狀不良現象"], ans: 1 },
-            { id: "106-13", year: "106", num: 13, q: "水性塗料是以何種成份當稀釋液？", options: ["酒精", "甲苯", "水", "乙酸乙酯"], ans: 3 },
-            { id: "106-14", year: "106", num: 14, q: "塗裝時發生垂流之原因之一為？", options: ["塗料噴嘴口太小", "噴槍太接近被塗面", "噴槍移動太快", "塗料噴塗吐出量太少"], ans: 2 },
-            { id: "106-15", year: "106", num: 15, q: "利用外界的自然風力及室內外的溫度差異原理達到換氣目的，稱為？", options: ["密閉設備", "局部排氣裝置", "整體換氣裝置", "自然換氣"], ans: 4 },
-            { id: "106-16", year: "106", num: 16, q: "銀粉色漆未乾燥時的面漆，比乾燥時的面漆顏色？", options: ["較淺", "較深", "一樣", "較亮"], ans: 2 },
-            { id: "106-17", year: "106", num: 17, q: "彎曲面的補土塗抹應？", options: ["含車身線的部位，最好分兩次塗抹補土", "在表面塗抹較厚的補土，之後再研磨成彎曲的形狀", "在補土區域的邊緣塗抹較薄的補土", "使用刮板順著鋼板的形狀塗抹補土"], ans: 1 },
-            { id: "106-18", year: "106", num: 18, q: "微調時可使用適當的何種色母以消除紅、紫色彩度？", options: ["黃色", "綠色", "白色", "銀粉"], ans: 2 },
-            { id: "106-19", year: "106", num: 19, q: "塗膜乾燥時，靜置時間不足易造成塗膜？", options: ["垂流", "橘子皮", "起痱子", "剝落"], ans: 3 },
-            { id: "106-20", year: "106", num: 20, q: "僱用勞工時，應於何時實施體格檢查？", options: ["僱用後二年", "僱用後三年", "僱用前", "僱用後一年"], ans: 3 },
-            { id: "106-21", year: "106", num: 21, q: "作業溫度愈高，噴塗黏度應如何調整方可作業？", options: ["調高", "相同", "無關", "調低"], ans: 4 },
-            { id: "106-22", year: "106", num: 22, q: "三原色中，任二色相加的結果為？", options: ["第四次色", "第三次色", "第二次色", "第一次色"], ans: 3 },
-            { id: "106-23", year: "106", num: 23, q: "顏料是一種粉狀物質，將它們相互連接的物質是？", options: ["添加劑", "分散劑", "溶劑", "樹脂"], ans: 4 },
-            { id: "106-24", year: "106", num: 24, q: "為避免不良化學反應，二液型塗料添加順序應當是？", options: ["主劑添加硬化劑攪拌後，再添加稀釋劑攪拌", "主劑添加稀釋劑攪拌後，再添加硬化劑攪拌", "硬化劑添加稀釋劑攪拌後，再添加主劑", "主劑、硬化劑、稀釋劑同時加入攪拌"], ans: 1 },
-            { id: "106-25", year: "106", num: 25, q: "不飽和聚酯補土（俗稱塑膠土）刮塗的標準厚度應在多少以下？", options: ["3吋", "3厘米（mm）", "30厘米", "30吋"], ans: 2 },
-            { id: "106-26", year: "106", num: 26, q: "下列何者非屬特別危害健康作業？", options: ["噪音作業", "高架作業", "游離輻射作業", "異常氣壓作業"], ans: 2 },
-            { id: "106-27", year: "106", num: 27, q: "二液型塗料混合攪拌放置一段時間後，發覺表面結皮時應如何處理？", options: ["除掉結皮充分攪拌後才可塗裝", "除掉結皮即可塗裝", "須更換塗料重新調配", "立刻充分攪拌後才可塗裝"], ans: 3 },
-            { id: "106-28", year: "106", num: 28, q: "新車乾燥設備二合一式前半段是採用？", options: ["遠紅外線式", "熱風式", "電熱式", "混合加熱式"], ans: 1 },
-            { id: "106-29", year: "106", num: 29, q: "空氣霧化型傳統式噴槍噴塗時，一般噴幅調整約為？", options: ["2.0~2.5cm", "20~25cm", "2.0~2.5in", "20~25in"], ans: 2 },
-            { id: "106-30", year: "106", num: 30, q: "有機溶劑作業特殊健康檢查，應多久實施一次？", options: ["二年", "六個月", "一年", "三年"], ans: 3 },
-            { id: "106-31", year: "106", num: 31, q: "補修施工流程中，羽狀邊的研磨寬度為？", options: ["4~5公分", "1~3公分", "4~5公厘", "1~3公厘"], ans: 1 },
-            { id: "106-32", year: "106", num: 32, q: "珍珠色的顏色為半透明性，其原始材料為？", options: ["雲母", "鋅粉", "貝類粉末", "氧化鐵"], ans: 1 },
-            { id: "106-33", year: "106", num: 33, q: "防止噪音引起之危害宜使用下列何種防護具？", options: ["遮光眼鏡", "耳塞、耳罩", "頭巾", "橡膠手套"], ans: 2 },
-            { id: "106-34", year: "106", num: 34, q: "阿哲是財經線的新聞記者，某次採訪中得知A公司在一個月內將有一個大的併購案，這個併購案顯示公司的財力，且能讓A公司股價往上飆升。請問阿哲得知此消息後，可以立刻購買該公司的股票嗎？", options: ["不可以，屬於內線消息，必須保持記者之操守", "可以，這是我努力獲得的消息", "可以，不賺白不賺", "可以，有錢大家賺"], ans: 1 },
-            { id: "106-35", year: "106", num: 35, q: "塗膜的形成過程中，利用物理變化者稱為？", options: ["乾燥", "結晶", "聚合", "架橋"], ans: 1 },
-            { id: "106-36", year: "106", num: 36, q: "下列何者是遠紅外線式的優點？", options: ["昇溫快", "不易產生針孔和裂縫", "不會導致塗膜表面變色", "熱效率高"], ans: 2 },
-            { id: "106-37", year: "106", num: 37, q: "作業環境溫度越高時噴塗黏度？", options: ["無關", "愈低", "相同", "越高"], ans: 2 },
-            { id: "106-38", year: "106", num: 38, q: "測量塗料黏度單位？", options: ["微米 μm", "百分比 %", "公克 g", "秒 sec"], ans: 4 },
-            { id: "106-39", year: "106", num: 39, q: "噴塗時，發生垂流最可能的原因是？", options: ["空氣壓力太大", "膜厚太薄", "塗料黏度太高", "噴塗運行重疊過多"], ans: 4 },
-            { id: "106-40", year: "106", num: 40, q: "無氣式噴塗之塗料噴出量比空氣式噴塗較？", options: ["因塗料而異", "少", "一樣", "多"], ans: 4 },
-            { id: "106-41", year: "106", num: 41, q: "職業安全衛生法的主管機關，在中央為？", options: ["勞動部", "行政院公共工程委員會", "衛生福利部", "行政院原子能委員會"], ans: 1 },
-            { id: "106-42", year: "106", num: 42, q: "顏色大紅與粉紅屬於同？", options: ["色相", "彩度", "明度", "亮度"], ans: 1 },
-            { id: "106-43", year: "106", num: 43, q: "中塗漆的一個重要功能是填補消除補土研磨後的？", options: ["磨痕", "不乾性", "剝離", "龜裂"], ans: 1 },
-            { id: "106-44", year: "106", num: 44, q: "以聚異氰酸酯為硬化劑的二液型底漆是？", options: ["拉卡底漆", "中途底漆", "環氧底漆", "伐鏽底漆"], ans: 2 },
-            { id: "106-45", year: "106", num: 45, q: "如需使用砂紙研磨整平後再進行研磨膏塗膜表面（拋光）處理時，最終應選用何種番號較為適當，以提高拋光處理效率？", options: ["#800", "#1000", "#600", "#1500"], ans: 4 },
-            { id: "106-46", year: "106", num: 46, q: "底漆發生全面針孔之主要原因為？", options: ["空氣含有油脂", "前處理不良", "溶劑揮發速度不當", "素材表面不乾淨"], ans: 3 },
-            { id: "106-47", year: "106", num: 47, q: "有關向公務機關「請託關說」行為之敘述，下列何者不正確？", options: ["要求制訂徇私之特殊規格，以利取得獨家議價權利，進而藉機獲取利益是違法之請託關說", "不當請託關說有可能涉及刑事責任", "請民意代表向機關爭取採購標案，是選民服務的一種，並非請託關說", "請託關說是指其內容涉及機關業務具體事項之決定或執行，且因該事項之決定或執行致有不當影響特定權利義務之虞者"], ans: 3 },
-            { id: "106-48", year: "106", num: 48, q: "鋁粉屬於下列何種物質？", options: ["引火性物質", "氧化性物質", "著火性物質", "爆炸性物質"], ans: 3 },
-            { id: "106-49", year: "106", num: 49, q: "砂紙番號越大，其研磨顆粒？", options: ["越尖銳", "無關", "越大", "越小"], ans: 4 },
-            { id: "106-50", year: "106", num: 50, q: "何種添加劑是專用來防止塗膜被微生物侵害？", options: ["乳化劑", "防腐劑", "防黴劑", "防垂流劑"], ans: 3 },
-            { id: "106-51", year: "106", num: 51, q: "身為公司員工必須維護公司利益，下列何者是正確的工作態度或行為？", options: ["施工時不顧品質，以省時、省料為首要考量", "將公司逾期的產品更改標籤", "工作時謹守本分，以積極態度解決問題", "服務時首先考慮公司的利益，然後再考量顧客權益"], ans: 3 },
-            { id: "106-52", year: "106", num: 52, q: "噴烤房最佳作業條件為？", options: ["低溫高濕無塵", "高溫高濕無塵", "常溫低濕無塵", "低溫低濕無塵"], ans: 3 },
-            { id: "106-53", year: "106", num: 53, q: "不肖業者透過問卷來蒐集個人資料，且未經同意轉賣給他人圖利，請問這違犯下列何種法令？", options: ["公司法", "專利法", "商標法", "個資法"], ans: 4 },
-            { id: "106-54", year: "106", num: 54, q: "使用封底漆最主要功能為？", options: ["隔離", "防止補土凹痕", "填孔", "整平"], ans: 1 },
-            { id: "106-55", year: "106", num: 55, q: "塗膜的硬度達到最佳條件是在塗膜何種狀態？", options: ["完全硬化乾燥", "不粘塵乾燥", "指觸乾燥", "硬化乾燥"], ans: 1 },
-            { id: "106-56", year: "106", num: 56, q: "事業單位之勞工代表如何產生？", options: ["由勞工輪流擔任之", "由產業工會推派之", "由企業工會推派之", "由勞資雙方協議推派之"], ans: 3 },
-            { id: "106-57", year: "106", num: 57, q: "為了防止噴烤房發生亂流，常用何者改善？", options: ["擾流板", "天花板", "導流板", "水流板"], ans: 3 },
-            { id: "106-58", year: "106", num: 58, q: "配方中的色母種類過多比較會影響？", options: ["色相", "彩度", "光澤度", "明度"], ans: 2 },
-            { id: "106-59", year: "106", num: 59, q: "若底漆為熱塑型或可溶解塗料底時，如果要噴聚氨基甲酸酯（PU）塗料，應作何處理？", options: ["噴中塗漆", "噴二液型專用隔離漆", "噴防銹底漆", "噴塗面漆"], ans: 2 },
-            { id: "106-60", year: "106", num: 60, q: "使用下列何組色料可以大致調出色立體中的顏色？", options: ["綠、黃、紅、黑、白", "白、黑、橙、黃、藍", "白、黑、紅、黃、藍", "白、黑、紫、黃、橘"], ans: 3 }
-        ];
-
-        const CIRCLED_NUMS = ["①", "②", "③", "④"];
-
-        /**
-         * 主應用程式控制器（純單選題專版）
-         */
-        const app = {
-            // 狀態管理
-            state: {
-                currentView: 'home',      // home | quiz | result | search | wrong-manager
-                mode: 'exam',             // exam | practice | wrong-review
-                questions: [],            // 當前測驗題目陣列
-                currentIndex: 0,          // 當前題目索引
-                userAnswers: {},          // { [qId]: 2 }
-                confirmedMap: {},         // 練習模式下已作答題目 { [qId]: true }
-                flaggedMap: {},           // 標記題目 { [qId]: true }
-                timerSeconds: 4500,       // 75 分鐘 = 4500 秒
-                timerInterval: null,
-                startTime: null,
-                autoNextTimeout: null,
-                isLargeFont: false,
-                showSearchAnswers: true,  // 全題庫搜尋頁是否顯示標準解答
-                wrongBook: [],            // LocalStorage 儲存的錯題 ID 陣列
-                bestScore: null,          // 歷史最高分 (百分制)
-                lastResultData: null      // 最近一次交卷分析結果
-            },
-
-            // 初始化
-            init() {
-                this.loadStorageData();
-                this.updateHomeStats();
-                this.bindKeyboardEvents();
-            },
-
-            // 讀取本機錯題本與歷史最高分（自動過濾掉非單選題 ID）
-            loadStorageData() {
-                try {
-                    const validIds = new Set(QUESTION_BANK.map(q => q.id));
-                    const savedWrong = localStorage.getItem('paint_16400_single_wrong_book');
-                    if (savedWrong) {
-                        const parsed = JSON.parse(savedWrong);
-                        this.state.wrongBook = parsed.filter(id => validIds.has(id));
-                    }
-                    const savedBest = localStorage.getItem('paint_16400_single_best_score');
-                    if (savedBest !== null) {
-                        this.state.bestScore = parseInt(savedBest, 10);
-                    }
-                } catch (e) {
-                    console.error("讀取本機紀錄失敗", e);
-                    this.state.wrongBook = [];
-                }
-            },
-
-            // 儲存本機錯題本
-            saveWrongBook() {
-                try {
-                    localStorage.setItem('paint_16400_single_wrong_book', JSON.stringify(this.state.wrongBook));
-                } catch (e) {
-                    console.error("儲存錯題本失敗", e);
-                }
-                this.updateHomeStats();
-            },
-
-            // 更新歷史最高分
-            updateBestScore(score) {
-                if (this.state.bestScore === null || score > this.state.bestScore) {
-                    this.state.bestScore = score;
-                    try {
-                        localStorage.setItem('paint_16400_single_best_score', String(score));
-                    } catch (e) {}
-                    this.updateHomeStats();
-                }
-            },
-
-            // 加入錯題（不重複）
-            addToWrongBook(qId) {
-                if (!this.state.wrongBook.includes(qId)) {
-                    this.state.wrongBook.push(qId);
-                    this.saveWrongBook();
-                }
-            },
-
-            // 移除錯題
-            removeFromWrongBook(qId) {
-                const idx = this.state.wrongBook.indexOf(qId);
-                if (idx !== -1) {
-                    this.state.wrongBook.splice(idx, 1);
-                    this.saveWrongBook();
-                }
-            },
-
-            // 更新首頁統計數字
-            updateHomeStats() {
-                document.getElementById('stat-total-q').textContent = QUESTION_BANK.length;
-                document.getElementById('stat-best-score').textContent = this.state.bestScore !== null ? `${this.state.bestScore}分` : '--';
-                
-                const wrongCount = this.state.wrongBook.length;
-                document.getElementById('stat-wrong-q').textContent = wrongCount;
-                document.getElementById('card-wrong-count').textContent = wrongCount;
-                
-                const btnStartWrong = document.getElementById('btn-start-wrong');
-                if (btnStartWrong) {
-                    btnStartWrong.disabled = wrongCount === 0;
-                }
-            },
-
-            // 切換視圖
-            switchView(viewName) {
-                const views = ['home', 'quiz', 'result', 'search', 'wrong-manager'];
-                views.forEach(v => {
-                    const el = document.getElementById(`view-${v}`);
-                    if (el) {
-                        if (v === viewName) el.classList.remove('hidden');
-                        else el.classList.add('hidden');
-                    }
-                });
-                this.state.currentView = viewName;
-
-                const navHomeBtn = document.getElementById('btn-nav-home');
-                if (viewName === 'home') {
-                    navHomeBtn.classList.add('hidden');
-                } else {
-                    navHomeBtn.classList.remove('hidden');
-                }
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            },
-
-            // 切換字體大小
-            toggleFontSize() {
-                this.state.isLargeFont = !this.state.isLargeFont;
-                document.body.classList.toggle('font-large', this.state.isLargeFont);
-                document.getElementById('font-label').textContent = this.state.isLargeFont ? '放大字體' : '標準字體';
-                this.showToast(this.state.isLargeFont ? '已切換為放大閱讀模式' : '已恢復標準字體大小');
-            },
-
-            // 陣列洗牌工具
-            shuffleArray(arr) {
-                const copy = [...arr];
-                for (let i = copy.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [copy[i], copy[j]] = [copy[j], copy[i]];
-                }
-                return copy;
-            },
-
-            // ==========================================
-            // 1. 開始模擬正式考試（60 題單選）
-            // ==========================================
-            startExam() {
-                const selectedYear = document.getElementById('exam-year-select').value;
-                let examQuestions = [];
-
-                if (selectedYear === 'random') {
-                    examQuestions = this.shuffleArray(QUESTION_BANK).slice(0, 60);
-                } else {
-                    examQuestions = QUESTION_BANK.filter(q => q.year === selectedYear);
-                }
-
-                this.initQuizSession('exam', examQuestions);
-            },
-
-            // ==========================================
-            // 2. 開始自由練習模式
-            // ==========================================
-            startPractice() {
-                const year = document.getElementById('practice-year-select').value;
-                const order = document.getElementById('practice-order-select').value;
-
-                let filtered = QUESTION_BANK.filter(q => year === 'all' || q.year === year);
-                if (order === 'rand') {
-                    filtered = this.shuffleArray(filtered);
-                }
-
-                this.initQuizSession('practice', filtered);
-            },
-
-            // ==========================================
-            // 3. 開始錯題特訓
-            // ==========================================
-            startWrongReview() {
-                if (this.state.wrongBook.length === 0) {
-                    this.showToast('目前錯題本是空的，太棒了！');
-                    return;
-                }
-                const wrongQuestions = QUESTION_BANK.filter(q => this.state.wrongBook.includes(q.id));
-                this.initQuizSession('wrong-review', wrongQuestions);
-            },
-
-            // 初始化作答工作階段
-            initQuizSession(mode, questions) {
-                this.stopTimer();
-                if (this.state.autoNextTimeout) clearTimeout(this.state.autoNextTimeout);
-
-                this.state.mode = mode;
-                this.state.questions = questions;
-                this.state.currentIndex = 0;
-                this.state.userAnswers = {};
-                this.state.confirmedMap = {};
-                this.state.flaggedMap = {};
-                this.state.startTime = Date.now();
-
-                const modeBadge = document.getElementById('quiz-mode-badge');
-                const timerBox = document.getElementById('quiz-timer-box');
-                const autoNextWrapper = document.getElementById('auto-next-wrapper');
-                const submitBtnText = document.getElementById('btn-submit-text');
-
-                if (mode === 'exam') {
-                    modeBadge.textContent = '模擬正式考試';
-                    modeBadge.className = 'px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs sm:text-sm font-bold';
-                    timerBox.classList.remove('hidden');
-                    autoNextWrapper.classList.remove('hidden');
-                    autoNextWrapper.classList.add('flex');
-                    submitBtnText.textContent = '交卷計算成績';
-                    this.startTimer(75 * 60); // 60 題單選配給 75 分鐘
-                } else if (mode === 'practice') {
-                    modeBadge.textContent = '自由練習（點選即時解析）';
-                    modeBadge.className = 'px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold';
-                    timerBox.classList.add('hidden');
-                    autoNextWrapper.classList.add('hidden');
-                    autoNextWrapper.classList.remove('flex');
-                    submitBtnText.textContent = '結束並檢視統計';
-                } else {
-                    modeBadge.textContent = '錯題特訓模式';
-                    modeBadge.className = 'px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold';
-                    timerBox.classList.add('hidden');
-                    autoNextWrapper.classList.add('hidden');
-                    autoNextWrapper.classList.remove('flex');
-                    submitBtnText.textContent = '完成錯題特訓';
-                }
-
-                this.switchView('quiz');
-                this.renderCurrentQuestion();
-                this.renderQuestionGrid();
-                this.updateQuizProgress();
-            },
-
-            // 計時器控制
-            startTimer(seconds) {
-                this.state.timerSeconds = seconds;
-                this.updateTimerDisplay();
-                this.state.timerInterval = setInterval(() => {
-                    this.state.timerSeconds--;
-                    this.updateTimerDisplay();
-                    if (this.state.timerSeconds <= 0) {
-                        this.stopTimer();
-                        this.showToast('測驗時間到，系統自動為您交卷！');
-                        this.submitQuiz();
-                    }
-                }, 1000);
-            },
-
-            stopTimer() {
-                if (this.state.timerInterval) {
-                    clearInterval(this.state.timerInterval);
-                    this.state.timerInterval = null;
-                }
-            },
-
-            updateTimerDisplay() {
-                const mins = Math.floor(this.state.timerSeconds / 60);
-                const secs = this.state.timerSeconds % 60;
-                const el = document.getElementById('quiz-timer');
-                el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-                if (this.state.timerSeconds < 300) {
-                    el.classList.add('text-rose-400', 'animate-pulse');
-                } else {
-                    el.classList.remove('text-rose-400', 'animate-pulse');
-                }
-            },
-
-            // 渲染當前題目卡片（純單選題）
-            renderCurrentQuestion() {
-                const q = this.state.questions[this.state.currentIndex];
-                if (!q) return;
-
-                const isPracticeLike = (this.state.mode === 'practice' || this.state.mode === 'wrong-review');
-                const isConfirmed = !!this.state.confirmedMap[q.id];
-                const userAns = this.state.userAnswers[q.id] || null;
-
-                // 題號與年度標籤（已完全移除單/複選標籤）
-                document.getElementById('q-current-num').textContent = `${this.state.currentIndex + 1} / ${this.state.questions.length}`;
-                document.getElementById('q-year-tag').textContent = `${q.year}年度・第${q.num}題`;
-
-                // 錯題移除按鈕（僅在錯題特訓模式顯示）
-                const btnRemoveWrong = document.getElementById('btn-remove-wrong');
-                if (this.state.mode === 'wrong-review' && this.state.wrongBook.includes(q.id)) {
-                    btnRemoveWrong.classList.remove('hidden');
-                } else {
-                    btnRemoveWrong.classList.add('hidden');
-                }
-
-                // 標記按鈕狀態
-                const btnFlag = document.getElementById('btn-flag-q');
-                if (this.state.flaggedMap[q.id]) {
-                    btnFlag.className = 'px-3 py-1.5 rounded-lg bg-amber-400 text-slate-900 text-xs font-bold transition flex items-center space-x-1.5 shadow-sm';
-                    btnFlag.innerHTML = '<i class="fa-solid fa-flag"></i><span>已標記</span>';
-                } else {
-                    btnFlag.className = 'px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs font-bold transition flex items-center space-x-1.5';
-                    btnFlag.innerHTML = '<i class="fa-regular fa-flag"></i><span>標記此題</span>';
-                }
-
-                // 題幹
-                document.getElementById('q-stem').textContent = q.q;
-
-                // 渲染四個單選選項
-                const optionsContainer = document.getElementById('q-options');
-                optionsContainer.innerHTML = '';
-
-                q.options.forEach((optText, idx) => {
-                    const optNum = idx + 1;
-                    const isSelected = (userAns === optNum);
-                    const isCorrectOpt = (q.ans === optNum);
-
-                    let btnClass = 'w-full text-left p-4 rounded-xl border-2 transition flex items-start space-x-3.5 cursor-pointer select-none ';
-                    let badgeClass = 'w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 ';
-                    let rightIcon = '';
-
-                    if (isPracticeLike && isConfirmed) {
-                        btnClass += 'cursor-default ';
-                        if (isCorrectOpt) {
-                            btnClass += 'bg-emerald-50 border-emerald-500 text-emerald-950';
-                            badgeClass += 'bg-emerald-600 text-white';
-                            rightIcon = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg ml-auto shrink-0 mt-1"></i>';
-                        } else if (isSelected && !isCorrectOpt) {
-                            btnClass += 'bg-rose-50 border-rose-500 text-rose-950';
-                            badgeClass += 'bg-rose-600 text-white';
-                            rightIcon = '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg ml-auto shrink-0 mt-1"></i>';
-                        } else {
-                            btnClass += 'bg-slate-50/60 border-slate-200 text-slate-400';
-                            badgeClass += 'bg-slate-200 text-slate-500';
-                        }
-                    } else {
-                        if (isSelected) {
-                            btnClass += 'bg-sky-50 border-sky-600 text-sky-950 shadow-sm';
-                            badgeClass += 'bg-sky-600 text-white';
-                        } else {
-                            btnClass += 'bg-white hover:bg-slate-50 border-slate-200 hover:border-slate-300 text-slate-800';
-                            badgeClass += 'bg-slate-100 text-slate-600';
-                        }
-                    }
-
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = btnClass;
-                    btn.onclick = () => this.selectOption(optNum);
-                    btn.innerHTML = `
-                        <span class="${badgeClass}">${optNum}</span>
-                        <span class="opt-text text-base font-medium leading-relaxed flex-grow">${optText}</span>
-                        ${rightIcon}
-                    `;
-                    optionsContainer.appendChild(btn);
-                });
-
-                // 練習模式即時結果回饋區
-                const practiceArea = document.getElementById('practice-action-area');
-                const feedbackBox = document.getElementById('practice-feedback');
-
-                if (isPracticeLike && isConfirmed) {
-                    practiceArea.classList.remove('hidden');
-                    feedbackBox.classList.remove('hidden');
-                    const isCorrect = (userAns === q.ans);
-                    const correctStr = `${CIRCLED_NUMS[q.ans - 1]} ${q.options[q.ans - 1]}`;
-
-                    if (isCorrect) {
-                        const extraHint = (this.state.mode === 'wrong-review' && this.state.wrongBook.includes(q.id))
-                            ? '（可點擊右上「已熟練移除」移出錯題本）'
-                            : '';
-                        feedbackBox.className = 'p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900';
-                        feedbackBox.innerHTML = `
-                            <div class="font-bold flex items-center space-x-2 text-emerald-700 mb-1">
-                                <i class="fa-solid fa-circle-check"></i>
-                                <span>答對了！${extraHint}</span>
-                            </div>
-                            <div class="text-sm">標準答案：<strong>${correctStr}</strong></div>
-                        `;
-                    } else {
-                        feedbackBox.className = 'p-4 rounded-xl border bg-rose-50 border-rose-200 text-rose-900';
-                        feedbackBox.innerHTML = `
-                            <div class="font-bold flex items-center space-x-2 text-rose-700 mb-1">
-                                <i class="fa-solid fa-circle-xmark"></i>
-                                <span>答錯了！（已自動收錄至錯題本）</span>
-                            </div>
-                            <div class="text-sm">標準答案：<strong>${correctStr}</strong></div>
-                        `;
-                    }
-                } else {
-                    practiceArea.classList.add('hidden');
-                    feedbackBox.classList.add('hidden');
-                }
-
-                // 上一題 / 下一題按鈕狀態
-                document.getElementById('btn-prev-q').disabled = (this.state.currentIndex === 0);
-                document.getElementById('btn-prev-q').classList.toggle('opacity-50', this.state.currentIndex === 0);
-
-                const btnNext = document.getElementById('btn-next-q');
-                if (this.state.currentIndex === this.state.questions.length - 1) {
-                    btnNext.innerHTML = '<span>最後一題 (可交卷)</span> <i class="fa-solid fa-check"></i>';
-                } else {
-                    btnNext.innerHTML = '<span>下一題</span> <i class="fa-solid fa-arrow-right"></i>';
-                }
-            },
-
-            // 選取單選選項邏輯
-            selectOption(optNum) {
-                const q = this.state.questions[this.state.currentIndex];
-                const isPracticeLike = (this.state.mode === 'practice' || this.state.mode === 'wrong-review');
-                
-                // 練習模式下若已作答鎖定則不再變更
-                if (isPracticeLike && this.state.confirmedMap[q.id]) return;
-
-                this.state.userAnswers[q.id] = optNum;
-
-                if (isPracticeLike) {
-                    this.state.confirmedMap[q.id] = true;
-                    if (optNum !== q.ans) {
-                        this.addToWrongBook(q.id);
-                    }
-                }
-
-                this.renderCurrentQuestion();
-                this.renderQuestionGrid();
-                this.updateQuizProgress();
-
-                // 模擬考模式：若勾選「選後自動跳題」且非最後一題，短暫視覺確認後自動跳下一題
-                if (this.state.mode === 'exam') {
-                    const autoNext = document.getElementById('chk-auto-next')?.checked;
-                    if (autoNext && this.state.currentIndex < this.state.questions.length - 1) {
-                        if (this.state.autoNextTimeout) clearTimeout(this.state.autoNextTimeout);
-                        this.state.autoNextTimeout = setTimeout(() => {
-                            this.nextQuestion();
-                        }, 260);
-                    }
-                }
-            },
-
-            // 切換旗標標記
-            toggleFlagCurrent() {
-                const q = this.state.questions[this.state.currentIndex];
-                if (this.state.flaggedMap[q.id]) {
-                    delete this.state.flaggedMap[q.id];
-                } else {
-                    this.state.flaggedMap[q.id] = true;
-                }
-                this.renderCurrentQuestion();
-                this.renderQuestionGrid();
-            },
-
-            // 錯題特訓中一鍵移除熟練題目
-            removeCurrentFromWrongBook() {
-                const q = this.state.questions[this.state.currentIndex];
-                this.removeFromWrongBook(q.id);
-                this.showToast('已將此題從錯題本移除！');
-                this.renderCurrentQuestion();
-            },
-
-            // 題目導航
-            prevQuestion() {
-                if (this.state.autoNextTimeout) clearTimeout(this.state.autoNextTimeout);
-                if (this.state.currentIndex > 0) {
-                    this.state.currentIndex--;
-                    this.renderCurrentQuestion();
-                    this.renderQuestionGrid();
-                }
-            },
-
-            nextQuestion() {
-                if (this.state.autoNextTimeout) clearTimeout(this.state.autoNextTimeout);
-                if (this.state.currentIndex < this.state.questions.length - 1) {
-                    this.state.currentIndex++;
-                    this.renderCurrentQuestion();
-                    this.renderQuestionGrid();
-                } else {
-                    this.promptSubmitQuiz();
-                }
-            },
-
-            jumpToQuestion(index) {
-                if (this.state.autoNextTimeout) clearTimeout(this.state.autoNextTimeout);
-                this.state.currentIndex = index;
-                this.renderCurrentQuestion();
-                this.renderQuestionGrid();
-            },
-
-            // 渲染右側題號導覽格
-            renderQuestionGrid() {
-                const grid = document.getElementById('question-grid');
-                grid.innerHTML = '';
-                const isPracticeLike = (this.state.mode === 'practice' || this.state.mode === 'wrong-review');
-
-                this.state.questions.forEach((q, idx) => {
-                    const isCurrent = (idx === this.state.currentIndex);
-                    const userAns = this.state.userAnswers[q.id];
-                    const hasAns = (userAns !== undefined && userAns !== null);
-                    const isConfirmed = !!this.state.confirmedMap[q.id];
-                    const isFlagged = !!this.state.flaggedMap[q.id];
-
-                    let cellClass = 'relative h-10 rounded-lg font-bold text-xs flex items-center justify-center transition cursor-pointer border ';
-
-                    if (isPracticeLike && isConfirmed) {
-                        const isCorrect = (userAns === q.ans);
-                        cellClass += isCorrect 
-                            ? 'bg-emerald-500 text-white border-emerald-600 ' 
-                            : 'bg-rose-500 text-white border-rose-600 ';
-                    } else if (hasAns) {
-                        cellClass += 'bg-sky-600 text-white border-sky-700 ';
-                    } else {
-                        cellClass += 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300 ';
-                    }
-
-                    if (isCurrent) {
-                        cellClass += 'ring-2 ring-offset-1 ring-slate-900 scale-105 z-10 ';
-                    }
-
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = cellClass;
-                    btn.textContent = idx + 1;
-                    btn.onclick = () => this.jumpToQuestion(idx);
-
-                    if (isFlagged) {
-                        const flagDot = document.createElement('span');
-                        flagDot.className = 'absolute -top-1 -right-1 w-3 h-3 rounded-full bg-amber-400 border border-white shadow';
-                        btn.appendChild(flagDot);
-                    }
-
-                    grid.appendChild(btn);
-                });
-            },
-
-            // 更新作答進度條
-            updateQuizProgress() {
-                const total = this.state.questions.length;
-                const answeredCount = Object.keys(this.state.userAnswers).length;
-                document.getElementById('quiz-progress-text').textContent = `${answeredCount} / ${total}`;
-                const percent = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
-                document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
-            },
-
-            // 交卷確認提示
-            promptSubmitQuiz() {
-                const total = this.state.questions.length;
-                const answeredCount = Object.keys(this.state.userAnswers).length;
-                const unanswered = total - answeredCount;
-
-                const msg = unanswered > 0 
-                    ? `您還有 <strong>${unanswered}</strong> 題尚未作答，確定要現在交卷並計算成績嗎？`
-                    : `所有 ${total} 題單選題皆已作答完成，確定要交卷嗎？`;
-
-                this.openModal(
-                    '確認交卷',
-                    msg,
-                    () => this.submitQuiz()
-                );
-            },
-
-            // ==========================================
-            // 計算成績並切換至成績分析報告（純單選題）
-            // ==========================================
-            submitQuiz() {
-                this.stopTimer();
-                if (this.state.autoNextTimeout) clearTimeout(this.state.autoNextTimeout);
-
-                const elapsedSec = Math.floor((Date.now() - this.state.startTime) / 1000);
-                const mins = Math.floor(elapsedSec / 60);
-                const secs = elapsedSec % 60;
-
-                const totalQuestions = this.state.questions.length;
-                let correctCount = 0;
-                let wrongIds = [];
-                let reviewItems = [];
-
-                this.state.questions.forEach((q, idx) => {
-                    const userAns = this.state.userAnswers[q.id] || null;
-                    const isCorrect = (userAns === q.ans);
-
-                    if (isCorrect) {
-                        correctCount++;
-                    } else {
-                        wrongIds.push(q.id);
-                    }
-
-                    reviewItems.push({
-                        index: idx + 1,
-                        question: q,
-                        userAns,
-                        isCorrect
-                    });
-                });
-
-                // 自動將答錯題目收錄進錯題本
-                wrongIds.forEach(id => this.addToWrongBook(id));
-
-                // 換算百分制分數 (滿分 100 分，60 分及格)
-                const percentageScore = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
-                const isPass = (percentageScore >= 60);
-
-                // 若為模擬考模式則更新歷史最高分
-                if (this.state.mode === 'exam') {
-                    this.updateBestScore(percentageScore);
-                }
-
-                this.state.lastResultData = {
-                    percentageScore,
-                    totalQuestions,
-                    correctCount,
-                    isPass,
-                    wrongIds,
-                    reviewItems,
-                    elapsedText: `${mins} 分 ${secs} 秒`
-                };
-
-                this.renderResultView();
-                this.switchView('result');
-            },
-
-            // 渲染成績報告頁
-            renderResultView() {
-                const data = this.state.lastResultData;
-                if (!data) return;
-
-                const passBadge = document.getElementById('result-pass-badge');
-                if (data.isPass) {
-                    passBadge.className = 'inline-flex items-center space-x-2 px-4 py-1.5 rounded-full text-sm font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
-                    passBadge.innerHTML = '<i class="fa-solid fa-award text-emerald-600"></i><span>及格 PASS（達到 60 分及格標準）</span>';
-                } else {
-                    passBadge.className = 'inline-flex items-center space-x-2 px-4 py-1.5 rounded-full text-sm font-extrabold bg-rose-100 text-rose-800 border border-rose-300';
-                    passBadge.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-600"></i><span>未達及格線（需達 60 分，即答對 ' + Math.ceil(data.totalQuestions * 0.6) + ' 題）</span>';
-                }
-
-                document.getElementById('result-subtitle').textContent = `作答耗時：${data.elapsedText} ｜ 錯題已自動同步至錯題特訓本`;
-                document.getElementById('result-score').textContent = data.percentageScore;
-                document.getElementById('result-total-q-stat').textContent = `${data.totalQuestions} 題`;
-                document.getElementById('result-accuracy-stat').textContent = `${data.percentageScore}%`;
-                document.getElementById('result-correct-count').textContent = `${data.correctCount} 題`;
-                document.getElementById('result-wrong-count').textContent = `${data.wrongIds.length} 題`;
-                document.getElementById('btn-wrong-num').textContent = data.wrongIds.length;
-
-                // 預設若有錯題先顯示錯題，若全對則顯示全部
-                this.filterResultReview(data.wrongIds.length > 0 ? 'wrong' : 'all');
-            },
-
-            // 篩選檢討列表 (wrong | all)
-            filterResultReview(filterType) {
-                const data = this.state.lastResultData;
-                if (!data) return;
-
-                const btnWrong = document.getElementById('btn-filter-wrong');
-                const btnAll = document.getElementById('btn-filter-all');
-
-                if (filterType === 'wrong') {
-                    btnWrong.className = 'px-5 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-sm shadow transition';
-                    btnAll.className = 'px-5 py-2.5 rounded-xl bg-slate-200 text-slate-700 hover:bg-slate-300 font-bold text-sm transition';
-                } else {
-                    btnWrong.className = 'px-5 py-2.5 rounded-xl bg-slate-200 text-slate-700 hover:bg-slate-300 font-bold text-sm transition';
-                    btnAll.className = 'px-5 py-2.5 rounded-xl bg-slate-800 text-white font-bold text-sm shadow transition';
-                }
-
-                const listContainer = document.getElementById('result-review-list');
-                listContainer.innerHTML = '';
-
-                const items = (filterType === 'wrong') 
-                    ? data.reviewItems.filter(item => !item.isCorrect)
-                    : data.reviewItems;
-
-                if (items.length === 0) {
-                    listContainer.innerHTML = `
-                        <div class="paint-card rounded-2xl p-10 text-center space-y-2">
-                            <i class="fa-solid fa-face-laugh-beam text-4xl text-emerald-500"></i>
-                            <div class="text-lg font-bold text-slate-800">太厲害了！本次測驗完全沒有錯題！</div>
-                        </div>
-                    `;
-                    return;
-                }
-
-                items.forEach(item => {
-                    const q = item.question;
-                    const borderClass = item.isCorrect ? 'border-l-4 border-l-emerald-500' : 'border-l-4 border-l-rose-500';
-                    const statusBadge = item.isCorrect 
-                        ? '<span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-xs font-bold">答對</span>'
-                        : '<span class="px-2.5 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">答錯</span>';
-
-                    const userAnsText = item.userAns !== null 
-                        ? `${CIRCLED_NUMS[item.userAns - 1]} ${q.options[item.userAns - 1]}`
-                        : '（未作答）';
-                    const correctAnsText = `${CIRCLED_NUMS[q.ans - 1]} ${q.options[q.ans - 1]}`;
-
-                    const card = document.createElement('div');
-                    card.className = `paint-card rounded-2xl p-5 sm:p-6 ${borderClass}`;
-                    card.innerHTML = `
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <div class="flex items-center space-x-2">
-                                <span class="font-extrabold text-slate-900">第 ${item.index} 題</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-semibold">${q.year}年度・第${q.num}題</span>
-                                ${statusBadge}
-                            </div>
-                        </div>
-                        <div class="q-text font-bold text-slate-900 text-base sm:text-lg mb-4">${q.q}</div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm mb-4">
-                            ${q.options.map((opt, idx) => {
-                                const n = idx + 1;
-                                const isAns = (q.ans === n);
-                                const isUser = (item.userAns === n);
-                                let style = 'p-2.5 rounded-lg border ';
-                                if (isAns) style += 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold';
-                                else if (isUser) style += 'bg-rose-50 border-rose-300 text-rose-900';
-                                else style += 'bg-slate-50 border-slate-200/70 text-slate-600';
-                                return `<div class="${style}">${CIRCLED_NUMS[idx]} ${opt}</div>`;
-                            }).join('')}
-                        </div>
-                        <div class="text-xs sm:text-sm pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div class="text-slate-600">您的作答：<span class="${item.isCorrect ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold'}">${userAnsText}</span></div>
-                            <div class="text-emerald-700 font-bold">正確答案：${correctAnsText}</div>
-                        </div>
-                    `;
-                    listContainer.appendChild(card);
-                });
-            },
-
-            saveResultWrongsToBook() {
-                if (!this.state.lastResultData) return;
-                this.state.lastResultData.wrongIds.forEach(id => this.addToWrongBook(id));
-                this.showToast(`已將 ${this.state.lastResultData.wrongIds.length} 題錯題存入錯題特訓本！`);
-            },
-
-            // ==========================================
-            // 4. 全題庫瀏覽與關鍵字搜尋
-            // ==========================================
-            openSearchView() {
-                this.switchView('search');
-                this.renderSearchList();
-            },
-
-            openSearchWithKeyword(kw) {
-                this.switchView('search');
-                document.getElementById('search-input').value = kw;
-                this.renderSearchList();
-            },
-
-            toggleSearchAnswers() {
-                this.state.showSearchAnswers = !this.state.showSearchAnswers;
-                const btn = document.getElementById('btn-toggle-search-ans');
-                const hint = document.getElementById('search-ans-hint');
-
-                if (this.state.showSearchAnswers) {
-                    btn.className = 'w-full py-3 px-3 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-sm font-bold transition flex items-center justify-center space-x-2';
-                    btn.innerHTML = '<i class="fa-solid fa-eye"></i><span>顯示標準解答</span>';
-                    hint.textContent = '綠色標示為標準正確答案（點擊右側按鈕可隱藏解答進行背誦測試）';
-                } else {
-                    btn.className = 'w-full py-3 px-3 rounded-xl border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition flex items-center justify-center space-x-2';
-                    btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i><span>已隱藏解答</span>';
-                    hint.textContent = '目前已隱藏標準答案，方便您自我考前背誦檢視';
-                }
-                this.renderSearchList();
-            },
-
-            renderSearchList() {
-                const keyword = document.getElementById('search-input').value.trim().toLowerCase();
-                const yearFilter = document.getElementById('search-year-filter').value;
-
-                const results = QUESTION_BANK.filter(q => {
-                    const matchYear = (yearFilter === 'all' || q.year === yearFilter);
-                    if (!matchYear) return false;
-
-                    if (!keyword) return true;
-                    const inStem = q.q.toLowerCase().includes(keyword);
-                    const inOpts = q.options.some(opt => opt.toLowerCase().includes(keyword));
-                    return inStem || inOpts;
-                });
-
-                document.getElementById('search-result-count').textContent = results.length;
-                const container = document.getElementById('search-results-container');
-                container.innerHTML = '';
-
-                if (results.length === 0) {
-                    container.innerHTML = `
-                        <div class="paint-card rounded-2xl p-10 text-center text-slate-500">
-                            <i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-slate-300"></i>
-                            <p>找不到包含「<strong>${keyword}</strong>」的題目，請嘗試其他關鍵字。</p>
-                        </div>
-                    `;
-                    return;
-                }
-
-                results.forEach(q => {
-                    const card = document.createElement('div');
-                    card.className = 'paint-card rounded-2xl p-5 sm:p-6';
-                    card.innerHTML = `
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <div class="flex items-center space-x-2">
-                                <span class="px-2.5 py-0.5 rounded bg-slate-800 text-white text-xs font-bold">${q.year}年度</span>
-                                <span class="text-sm font-bold text-slate-700">第 ${q.num} 題</span>
-                            </div>
-                        </div>
-                        <div class="q-text font-bold text-slate-900 text-base sm:text-lg mb-4">${this.highlightText(q.q, keyword)}</div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-                            ${q.options.map((opt, idx) => {
-                                const n = idx + 1;
-                                const isAns = (this.state.showSearchAnswers && q.ans === n);
-                                const cls = isAns 
-                                    ? 'p-3 rounded-xl bg-emerald-50 border-2 border-emerald-500 text-emerald-950 font-bold flex items-center justify-between'
-                                    : 'p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 flex items-center';
-                                const icon = isAns ? '<i class="fa-solid fa-circle-check text-emerald-600 ml-2 shrink-0"></i>' : '';
-                                return `<div class="${cls}"><span>${CIRCLED_NUMS[idx]} ${this.highlightText(opt, keyword)}</span>${icon}</div>`;
-                            }).join('')}
-                        </div>
-                    `;
-                    container.appendChild(card);
-                });
-            },
-
-            // 關鍵字螢光筆標示
-            highlightText(text, keyword) {
-                if (!keyword) return text;
-                const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                const regex = new RegExp(`(${escaped})`, 'gi');
-                return text.replace(regex, '<mark class="bg-amber-200 text-slate-900 px-0.5 rounded">$1</mark>');
-            },
-
-            // ==========================================
-            // 5. 錯題管理介面
-            // ==========================================
-            openWrongManager() {
-                this.switchView('wrong-manager');
-                this.renderWrongManager();
-            },
-
-            renderWrongManager() {
-                const wrongQuestions = QUESTION_BANK.filter(q => this.state.wrongBook.includes(q.id));
-                document.getElementById('manager-wrong-count').textContent = wrongQuestions.length;
-                document.getElementById('btn-manager-practice').disabled = (wrongQuestions.length === 0);
-
-                const list = document.getElementById('wrong-manager-list');
-                list.innerHTML = '';
-
-                if (wrongQuestions.length === 0) {
-                    list.innerHTML = `
-                        <div class="paint-card rounded-2xl p-12 text-center space-y-2">
-                            <i class="fa-solid fa-circle-check text-4xl text-emerald-500"></i>
-                            <div class="text-lg font-bold text-slate-800">目前沒有任何錯題紀錄</div>
-                            <p class="text-sm text-slate-500">在模擬考或自由練習中答錯的單選題，會自動出現在這裡方便您特訓。</p>
-                        </div>
-                    `;
-                    return;
-                }
-
-                wrongQuestions.forEach(q => {
-                    const correctAnsText = `${CIRCLED_NUMS[q.ans - 1]} ${q.options[q.ans - 1]}`;
-                    const card = document.createElement('div');
-                    card.className = 'paint-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
-                    card.innerHTML = `
-                        <div class="space-y-1.5">
-                            <div class="flex items-center space-x-2">
-                                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">${q.year}年度・第${q.num}題</span>
-                            </div>
-                            <div class="font-bold text-slate-900 text-base">${q.q}</div>
-                            <div class="text-xs sm:text-sm text-emerald-700 font-bold">正解：${correctAnsText}</div>
-                        </div>
-                        <button onclick="app.removeWrongAndRefresh('${q.id}')" class="self-end sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition flex items-center space-x-1">
-                            <i class="fa-solid fa-check"></i>
-                            <span>已熟練移除</span>
-                        </button>
-                    `;
-                    list.appendChild(card);
-                });
-            },
-
-            removeWrongAndRefresh(qId) {
-                this.removeFromWrongBook(qId);
-                this.renderWrongManager();
-                this.showToast('已從錯題本移除');
-            },
-
-            clearAllWrongBook() {
-                if (this.state.wrongBook.length === 0) return;
-                this.openModal(
-                    '清空錯題本',
-                    '確定要清空所有已記錄的錯題嗎？此動作無法復原。',
-                    () => {
-                        this.state.wrongBook = [];
-                        this.saveWrongBook();
-                        this.renderWrongManager();
-                        this.showToast('已清空所有錯題紀錄');
-                    }
-                );
-            },
-
-            // ==========================================
-            // 導航與通用 UI 元件
-            // ==========================================
-            confirmGoHome() {
-                if (this.state.currentView === 'quiz') {
-                    this.openModal(
-                        '離開目前測驗',
-                        '測驗正在進行中，返回大廳將不會保留本次作答進度，確定要離開嗎？',
-                        () => this.goHome()
-                    );
-                } else {
-                    this.goHome();
-                }
-            },
-
-            goHome() {
-                this.stopTimer();
-                if (this.state.autoNextTimeout) clearTimeout(this.state.autoNextTimeout);
-                this.updateHomeStats();
-                this.switchView('home');
-            },
-
-            // 自訂確認彈窗
-            openModal(title, bodyHtml, onConfirm) {
-                document.getElementById('modal-title').textContent = title;
-                document.getElementById('modal-body').innerHTML = bodyHtml;
-                const confirmBtn = document.getElementById('modal-confirm-btn');
-                confirmBtn.onclick = () => {
-                    this.closeModal();
-                    if (onConfirm) onConfirm();
-                };
-                const modal = document.getElementById('custom-modal');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            },
-
-            closeModal() {
-                const modal = document.getElementById('custom-modal');
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            },
-
-            // 輕提示 Toast
-            showToast(message) {
-                const container = document.getElementById('toast-container');
-                const toast = document.createElement('div');
-                toast.className = 'bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-sm font-medium flex items-center space-x-2 transform transition-all duration-300 translate-y-2 opacity-0';
-                toast.innerHTML = `<i class="fa-solid fa-circle-info text-sky-400"></i><span>${message}</span>`;
-                container.appendChild(toast);
-
-                requestAnimationFrame(() => {
-                    toast.classList.remove('translate-y-2', 'opacity-0');
-                });
-
-                setTimeout(() => {
-                    toast.classList.add('opacity-0', 'translate-y-2');
-                    setTimeout(() => toast.remove(), 300);
-                }, 2600);
-            },
-
-            // 鍵盤快捷鍵支援 (1~4 作答，左右方向鍵切換題目)
-            bindKeyboardEvents() {
-                document.addEventListener('keydown', (e) => {
-                    if (this.state.currentView !== 'quiz') return;
-                    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
-
-                    if (e.key >= '1' && e.key <= '4') {
-                        e.preventDefault();
-                        this.selectOption(parseInt(e.key, 10));
-                    } else if (e.key === 'ArrowLeft') {
-                        e.preventDefault();
-                        this.prevQuestion();
-                    } else if (e.key === 'ArrowRight') {
-                        e.preventDefault();
-                        this.nextQuestion();
-                    }
-                });
-            }
-        };
-
-        // 啟動系統
-        window.addEventListener('DOMContentLoaded', () => {
-            app.init();
-        });
-    </script>
+    <div class="stats" id="statsBar"></div>
+    <div id="questionList"></div>
+  </main>
+
+  <script>
+    const RAW_DATA = [
+      // 104 年度單選題 1~60
+      { y: "104", n: 1, q: "耐水砂紙是用經何種材料處理的紙當基材？", opts: ["透明拉卡塗料", "生漆", "油性凡立水", "乾性油"], ans: 3 },
+      { y: "104", n: 2, q: "各種波長的顏色稱為？", opts: ["明度", "補色", "色相", "彩度"], ans: 3 },
+      { y: "104", n: 3, q: "噴塗時，間隔時間或靜置時間須充足，是為了避免發生？", opts: ["氣泡", "砂痕", "針孔", "乾燥異常"], ans: 3 },
+      { y: "104", n: 4, q: "利用外界的自然風力及室內外的溫度差異原理達到換氣目的，稱為？", opts: ["自然換氣", "密閉設備", "局部排氣裝置", "整體換氣裝置"], ans: 1 },
+      { y: "104", n: 5, q: "烤漆金油噴塗(20℃時)後，需靜置時間為幾分鐘再進行烘烤作業最為恰當？", opts: ["10~20分鐘", "20~25分鐘", "5~10分鐘", "30~40分鐘"], ans: 1 },
+      { y: "104", n: 6, q: "底漆塗膜會發生裂紋之原因為？", opts: ["塗料黏度太低", "底材乾燥不良", "噴塗壓力太高", "塗料黏度太高"], ans: 2 },
+      { y: "104", n: 7, q: "噴槍移動過快會造成？", opts: ["流漆", "針孔", "塗膜過薄", "起泡"], ans: 3 },
+      { y: "104", n: 8, q: "除了塗料品質因素外，以下何種對塗膜品質影響最大？", opts: ["稀釋", "噴塗工具", "膜厚", "表面處理"], ans: 4 },
+      { y: "104", n: 9, q: "最適於汽車量產塗裝用的噴槍型式為？", opts: ["壓送式", "吸上式", "旋風式", "重力式"], ans: 1 },
+      { y: "104", n: 10, q: "研磨補土時，選用砂紙的順序，最佳為？", opts: ["#120→#240→#180→#320", "#240→#180→#120→#320", "#320→#240→#180→#120", "#120→#180→#240→#320"], ans: 4 },
+      { y: "104", n: 11, q: "氯化橡膠漆的何種特性良好？", opts: ["耐熱性", "耐酸性", "耐松節油", "耐溶劑性"], ans: 2 },
+      { y: "104", n: 12, q: "下列何者是有機溶劑中毒進入人體之主要途徑？", opts: ["消化器官", "呼吸器官", "眼睛", "皮膚"], ans: 2 },
+      { y: "104", n: 13, q: "具有後退性與收縮深遠性的顏色是？", opts: ["暖色", "冷色", "中性色", "淺色"], ans: 2 },
+      { y: "104", n: 14, q: "塗料色母群中重量最重的色母較有可能是？", opts: ["綠色", "黃色", "白色", "紅色"], ans: 3 },
+      { y: "104", n: 15, q: "目視法調色對色時的最佳自然光時間是？", opts: ["早上", "日出三小時後，日落三小時前", "中午", "早上8:30~下午5:30"], ans: 2 },
+      { y: "104", n: 16, q: "危害物圖示之象徵符號為骷髏與兩根交叉腿骨，表示是？", opts: ["腐蝕性", "有毒性", "禁水性", "易燃性"], ans: 2 },
+      { y: "104", n: 17, q: "噴槍的空氣罩堵住可用何物清理？", opts: ["小刀", "鐵片", "木籤", "鋼絲"], ans: 3 },
+      { y: "104", n: 18, q: "磁力式測膜計可用於何種底材？", opts: ["木材", "橡膠", "混凝土", "鋼鐵表面"], ans: 4 },
+      { y: "104", n: 19, q: "下列何者是聚氨基甲酸酯系塗料硬化劑的主要成份？", opts: ["三聚氰胺", "異氰酸酯", "聚丙烯酸酯", "聚酯"], ans: 2 },
+      { y: "104", n: 20, q: "顏料製造原料採石油合成物稱為？", opts: ["防毒顏料", "溶劑顏料", "無機顏料", "有機顏料"], ans: 4 },
+      { y: "104", n: 21, q: "靜置時間不充足時，突然高溫加熱時，可能會產生？", opts: ["起痱子", "流漆", "橘皮", "漆花"], ans: 1 },
+      { y: "104", n: 22, q: "福特四號黏度杯是內容積多少的圓筒型容器？", opts: ["50ml", "500ml", "100ml", "1000ml"], ans: 3 },
+      { y: "104", n: 23, q: "整車外表塗裝依順序應先噴塗何處以減少漆塵污染？", opts: ["右前葉", "左前葉", "引擎蓋", "車頂"], ans: 4 },
+      { y: "104", n: 24, q: "為了使噴烤房之空氣流暢，並有效排出塗裝時之廢氣，其進、排氣之空氣壓力之調整應為？", opts: ["排氣壓力比進氣壓力大", "進氣壓力比排氣壓力小", "進氣壓力比排氣壓力大", "進氣壓力與排氣壓力相等"], ans: 3 },
+      { y: "104", n: 25, q: "在物理性的底材前處理中，如以機械作用的方式來進行，則以下列何種方法較常用且效果較好？", opts: ["鋼絲絨研磨", "砂輪機研磨", "鋼刷研磨", "噴砂撞擊"], ans: 4 },
+      { y: "104", n: 26, q: "下列的行業中何者是服務業？", opts: ["印刷業", "造林業", "汽車維修業", "營造業"], ans: 3 },
+      { y: "104", n: 27, q: "一般車輛塗裝補修用的傳統式噴槍之噴塗空氣壓力為？", opts: ["0.1~1.0kg/cm²", "4.1kg/cm²以上", "2.1~4.0kg/cm²", "1.1~2.0kg/cm²"], ans: 3 },
+      { y: "104", n: 28, q: "聚胺酯塗料如果加入硝化纖維素塗料溶劑會發生？", opts: ["小氣泡與針孔", "白化", "橘子皮", "高光澤"], ans: 1 },
+      { y: "104", n: 29, q: "苯對人體危害主要在？", opts: ["胃", "腦", "肝", "造血功能"], ans: 4 },
+      { y: "104", n: 30, q: "塗料的吐出量是由下列何者的開度來控制？", opts: ["噴嘴與氣帽", "噴幅與空氣壓力", "針閥與噴嘴", "噴幅與氣帽"], ans: 3 },
+      { y: "104", n: 31, q: "彎曲面錯誤的補土研磨為？", opts: ["彎曲面的完工品質是不需講究的", "車身線研磨是最重要的", "研磨時，記住彎曲表面的外形進行研磨", "須小心車身線的邊緣不要過度研磨"], ans: 1 },
+      { y: "104", n: 32, q: "熱硬化氨基醇酸中塗漆，它的硬化劑是？", opts: ["異氰酸脂", "氨", "以熱為觸媒", "丙烯酸"], ans: 3 },
+      { y: "104", n: 33, q: "噴塗面漆前之乾研磨一般選用何種砂紙？", opts: ["#1000~#1200", "#320~#600", "#180~#240", "#80~#120"], ans: 2 },
+      { y: "104", n: 34, q: "米燭光(Lux)是量測何種物理量的單位？", opts: ["噪音", "高溫", "振動", "照度"], ans: 4 },
+      { y: "104", n: 35, q: "揮發氧化聚合物乾燥至塗料之塗膜形成成份，是與空氣中的何種氣體進行架橋作用而發生聚合反應？", opts: ["氫", "氧", "氮", "氦"], ans: 2 },
+      { y: "104", n: 36, q: "分貝(dBA)是量測何種物理量的單位？", opts: ["振動", "高溫", "噪音", "照度"], ans: 3 },
+      { y: "104", n: 37, q: "不飽和聚酯補土所添加硬化劑比例高於3%時，易造成？", opts: ["滲色", "氣孔", "密著性不良", "龜裂"], ans: 1 },
+      { y: "104", n: 38, q: "如果銀粉漆乾噴法塗裝時，噴塗後的效果會較？", opts: ["較淺", "渾濁", "沒變化", "較深"], ans: 1 },
+      { y: "104", n: 39, q: "塗膜達到何種乾燥程度是撕去遮蔽材料的最佳時機？", opts: ["不粘塵乾燥", "完全硬化乾燥", "硬化乾燥", "指觸乾燥"], ans: 4 },
+      { y: "104", n: 40, q: "何謂銀粉漆的正側面反射及折射之特性？", opts: ["在比色時，周圍顏色會呈現混濁的現象", "兩個不同顏色，在特殊的光源下，會呈現出相同顏色的現象", "依觀看角度而呈現不同顏色明暗度的現象", "銀粉漆呈現出明亮和閃爍的現象"], ans: 3 },
+      { y: "104", n: 41, q: "噴塗色漆時噴槍運行重疊差異太大塗膜表面容易產生？", opts: ["條狀泛色", "髒粒", "白化現象", "橘皮現象"], ans: 1 },
+      { y: "104", n: 42, q: "華氏的32°F應該等於攝氏幾度？", opts: ["0℃", "5℃", "0℃（選項3）", "15℃"], ans: 3 },
+      { y: "104", n: 43, q: "H.S 高固體塗料需噴塗幾道才可達到50微米？", opts: ["依技術手冊施工", "三道", "二道", "一道"], ans: 1 },
+      { y: "104", n: 44, q: "漆膜厚度以(µm)微米表示，1µm 等於？", opts: ["百萬分之1公尺", "百萬分之1公里", "百萬分之1公分", "百萬分之1公厘"], ans: 1 },
+      { y: "104", n: 45, q: "鐵材的化成處理程序是(A)脫脂(B)水洗(C)化成(D)熱水洗(E)脫水乾燥，其流程是？", opts: ["A、B、C、D、E", "A、D、C、B、E", "A、E、B、C、D", "B、A、D、C、E"], ans: 1 },
+      { y: "104", n: 46, q: "噴塗時如噴幅出現半月形時，下列敘述何者較有可能？", opts: ["噴嘴內管(孔)道阻塞", "空氣罩之輔助(孔)道阻塞", "空氣罩之側面(孔)道阻塞", "供氣(孔)道阻塞"], ans: 3 },
+      { y: "104", n: 47, q: "防蝕用途的塗料中，以何者之應用範圍最廣？", opts: ["耐衝擊性塗料", "耐化學藥品性塗料", "防水性塗料", "防銹塗料"], ans: 4 },
+      { y: "104", n: 48, q: "天然瓦斯在不完全燃燒條件下，產生的顏料是？", opts: ["氧化鐵黑", "紅丹", "石墨", "碳黑"], ans: 4 },
+      { y: "104", n: 49, q: "在去除舊漆的方法中，具有防止鋼板變形，並能去除大部分塗膜的是？", opts: ["皮刀刮除", "剝漆劑", "單迴轉研磨機", "菜瓜布"], ans: 2 },
+      { y: "104", n: 50, q: "履歷表的撰寫應注意？", opts: ["捨短取長", "簡明扼要", "意在言外", "長篇大論"], ans: 2 },
+      { y: "104", n: 51, q: "塗裝工作中最禁忌者為？", opts: ["吃檳榔", "吃零食", "抽煙", "寒暄"], ans: 3 },
+      { y: "104", n: 52, q: "以聚異氰酸酯為硬化劑的二液型底漆是？", opts: ["環氧底漆", "伐鏽底漆", "中塗底漆", "拉卡底漆"], ans: 3 },
+      { y: "104", n: 53, q: "補修施工流程中，羽狀邊的研磨寬度為？", opts: ["4~5公厘", "1~3公厘", "1~3公分", "4~5公分"], ans: 4 },
+      { y: "104", n: 54, q: "等量黃色色母與藍色色母其所調配出來的顏色應該是？", opts: ["綠色", "灰色", "紫色", "咖啡色"], ans: 1 },
+      { y: "104", n: 55, q: "檢視往復式空氣壓縮機V皮帶之撓曲度應達到？", opts: ["15~20mm", "5~10mm", "10~15mm", "5mm以下"], ans: 1 },
+      { y: "104", n: 56, q: "當相對濕度超過多少以上時漆面較易發生塗膜上的缺陷？", opts: ["70%", "50%", "60%", "80%"], ans: 4 },
+      { y: "104", n: 57, q: "消除塗料配方中的藍色時加適量的何種色母？", opts: ["棕色", "紅色", "橙色", "綠色"], ans: 3 },
+      { y: "104", n: 58, q: "有機溶劑中毒預防規則規定設置之局部排氣裝置，應多久實施自動檢查一次以上？", opts: ["六個月", "每三個月", "一年", "二年"], ans: 3 },
+      { y: "104", n: 59, q: "大面積塗裝時，在銜接部位應在塗膜何時進行重疊噴塗以防止疊痕產生及獲得較佳附著性？", opts: ["指觸乾燥前", "烘烤乾燥後", "表面硬化乾燥", "完全硬化乾燥"], ans: 1 },
+      { y: "104", n: 60, q: "暖色系是指？", opts: ["黃綠青", "青藍紫", "紅橙黃", "綠青紅"], ans: 3 },
+
+      // 105 年度單選題 1~60
+      { y: "105", n: 1, q: "塗膜層中的珍珠銀粉粒子發生泛色有些來自於？", opts: ["銀粉面漆噴塗粘度太低", "銀粉面漆噴塗粘度太過高", "稀釋劑太快乾", "銀粉面漆未乾燥再加上濕噴透明漆導致"], ans: 4 },
+      { y: "105", n: 2, q: "有機溶劑中毒預防規則所稱之有機溶劑作業場所，應每多久測定其濃度一次以上？", opts: ["三個月", "一年", "九個月", "六個月"], ans: 4 },
+      { y: "105", n: 3, q: "對於噴槍下列敘述何者有誤？", opts: ["小保養後，應將空氣罩浸泡於香蕉水內，以免失去濕潤", "噴槍的空氣罩堵住可用木質牙籤使其暢通", "每日應實施噴槍小保養", "大保養後，應使用噴槍專用潤滑油潤滑螺絲及彈簧等部位"], ans: 1 },
+      { y: "105", n: 4, q: "耐熱性較好的塗料是？", opts: ["醇酸樹脂塗料", "矽樹脂塗料", "三聚氰胺樹脂塗料", "硝化纖維素塗料"], ans: 2 },
+      { y: "105", n: 5, q: "色彩的鮮豔度稱為？", opts: ["明度", "色相", "亮度", "彩度"], ans: 4 },
+      { y: "105", n: 6, q: "若以手指頭輕輕壓在塗膜上，感覺有粘性，但未附著在塗膜上，此現象稱為？", opts: ["硬化乾燥", "完全乾燥", "指觸乾燥", "沾塵乾燥"], ans: 3 },
+      { y: "105", n: 7, q: "知行合一的學說是，下列何人提倡的？", opts: ["屈原", "孟子", "孔子", "王陽明"], ans: 4 },
+      { y: "105", n: 8, q: "聚胺酯塗料如果加入硝化纖維素塗料溶劑會發生？", opts: ["小氣泡與針孔", "白化", "橘子皮", "高光澤"], ans: 1 },
+      { y: "105", n: 9, q: "下列的行業中何者是服務業？", opts: ["印刷業", "汽車維修業", "造林業", "營造業"], ans: 2 },
+      { y: "105", n: 10, q: "補修塗料強制乾燥的溫度是？", opts: ["80~120℃", "60~80℃", "120~180℃", "180~200℃"], ans: 2 },
+      { y: "105", n: 11, q: "銀粉漆濕噴時，會產生何種效果？", opts: ["正面較深，側面較淺", "正面較深，側面較深", "正面較淺，側面較淺", "正面較淺，側面較深"], ans: 1 },
+      { y: "105", n: 12, q: "下列何者是二液型塗料？", opts: ["環氧樹脂塗料", "醇酸樹脂塗料", "硝化棉纖維素塗料", "聚丙烯酸樹脂烤塗料"], ans: 1 },
+      { y: "105", n: 13, q: "塗裝的主要目的是？", opts: ["增加強度", "價值感", "美觀作用", "保護車體"], ans: 4 },
+      { y: "105", n: 14, q: "烤漆金油噴塗(20℃時)後，需靜置時間為幾分鐘再進行烘烤作業最為恰當？", opts: ["5~10分鐘", "10~20分鐘", "30~40分鐘", "20~25分鐘"], ans: 2 },
+      { y: "105", n: 15, q: "在補修部位有邊緣分隔的部位時，除了必須以反貼式防塗外，必須採用下列何種方式才不致於有段差？", opts: ["分段噴塗", "全面噴塗", "暈色噴塗", "集中噴塗"], ans: 3 },
+      { y: "105", n: 16, q: "補土是使用下列那一種顏料製成的？", opts: ["著色顏料", "體質顏料", "有機顏料", "防銹顏料"], ans: 2 },
+      { y: "105", n: 17, q: "噴塗汽車的色漆塗料(DIN4)較適合黏度調整大約是幾秒？", opts: ["23~26秒", "15~18秒", "19~22秒", "10~14秒"], ans: 2 },
+      { y: "105", n: 18, q: "所謂色彩三原色為？", opts: ["紫、黑、白", "黑、黃、藍", "紅、綠、黃", "紅、黃、藍"], ans: 4 },
+      { y: "105", n: 19, q: "鐵板用鹽酸除銹應如何處理？", opts: ["加熱", "在常溫", "冷卻", "加熱至80℃"], ans: 2 },
+      { y: "105", n: 20, q: "二液型塗料是由下列何者組成？", opts: ["主劑和硬化劑", "顏料與主劑", "硬化劑和溶劑", "硬化劑和顏料"], ans: 1 },
+      { y: "105", n: 21, q: "天然瓦斯在不完全燃燒條件下，產生的顏料是？", opts: ["氧化鐵黑", "紅丹", "碳黑", "石墨"], ans: 3 },
+      { y: "105", n: 22, q: "下列何者是互補性的色母？", opts: ["紅，紫", "黃，綠", "紅，藍", "紅，綠"], ans: 4 },
+      { y: "105", n: 23, q: "在防塗作業上，用在雙色塗裝及圓弧部位的塗裝材料是那一種背襯？", opts: ["玻璃纖維", "鋁箔", "塑膠", "紙質"], ans: 3 },
+      { y: "105", n: 24, q: "塗料及塗裝過程中若發生火災大都來自何者所引起？", opts: ["乾燥劑", "溶劑", "顏料", "可塑劑"], ans: 2 },
+      { y: "105", n: 25, q: "塗膜的形成過程中，利用物理變化者稱為？", opts: ["聚合", "架橋", "結晶", "乾燥"], ans: 4 },
+      { y: "105", n: 26, q: "理想的汽車塗裝作業環境是？", opts: ["溫度10℃，相對濕度80~90%", "溫度18~20℃，相對濕度65~75%", "溫度10℃，相對濕度40~50%", "溫度30℃，相對濕度80~90%"], ans: 2 },
+      { y: "105", n: 27, q: "以鉛筆硬度計測試塗膜硬度時，鉛筆與塗膜的角度約成幾度？", opts: ["30°", "75°", "15°", "45°"], ans: 4 },
+      { y: "105", n: 28, q: "中塗漆施工的說法下列何者為錯誤？", opts: ["研磨中塗漆噴塗區域需將其邊緣磨薄", "使用400號砂紙研磨中塗漆後，可再使用600號砂紙修飾磨除砂紙痕", "因中塗漆具有整平的功能，研磨時須小心", "若有些許補土裸露出來，因為不影響品質故不必理會它"], ans: 4 },
+      { y: "105", n: 29, q: "空氣壓縮機在室內使用時，吸入大氣中影響噴塗作業的不純物質，其中以何者所佔的份量最高？", opts: ["二氧化碳", "油份", "灰塵", "濕氣"], ans: 4 },
+      { y: "105", n: 30, q: "噴塗面漆前之乾研磨一般選用？", opts: ["#180~#240", "#320~#600", "#1000~#1200", "#80~#120"], ans: 2 },
+      { y: "105", n: 31, q: "陰天調色時，最好採用何種光源為標準？", opts: ["電燈泡", "螢光燈", "日光燈", "晝光燈"], ans: 4 },
+      { y: "105", n: 32, q: "車輛塗裝用的補土與硬化劑比例一般為？", opts: ["1~2%", "7~8%", "2~3%", "5~6%"], ans: 3 },
+      { y: "105", n: 33, q: "下列何者皆屬暖色之範圍是？", opts: ["黃綠藍", "紅黃藍", "紅橙紫", "紅橙黃"], ans: 4 },
+      { y: "105", n: 34, q: "雙軌研磨機的偏心軸距使用順序是？", opts: ["7→5→3mm", "7→3→5mm", "5→3→7mm", "3→5→7mm"], ans: 1 },
+      { y: "105", n: 35, q: "防蝕用途的塗料中，以何者之應用範圍最廣？", opts: ["防銹塗料", "耐化學藥品性塗料", "防水性塗料", "耐衝擊性塗料"], ans: 1 },
+      { y: "105", n: 36, q: "靜電塗裝室的溫度過高時，塗膜易發生？", opts: ["附著不良", "成絲狀", "垂流", "粗糙現象"], ans: 2 },
+      { y: "105", n: 37, q: "具有前進性的顏色是？", opts: ["冷色", "暖色", "中性色", "淺色"], ans: 2 },
+      { y: "105", n: 38, q: "整車外表塗裝依順序應先噴塗何處以減少漆塵污染？", opts: ["左前葉", "右前葉", "車頂", "引擎蓋"], ans: 3 },
+      { y: "105", n: 39, q: "下列何者不是產生補土凹痕現象的主要原因？", opts: ["舊塗膜質地太軟", "乾燥不完全", "品牌不同", "硬化劑不足"], ans: 3 },
+      { y: "105", n: 40, q: "鋁粉屬於下列何種物質？", opts: ["爆炸性物質", "引火性物質", "氧化性物質", "著火性物質"], ans: 4 },
+      { y: "105", n: 41, q: "塗裝時發生垂流之原因之一為？", opts: ["塗料噴塗吐出量太少", "塗料噴嘴口太小", "噴槍移動太快", "噴槍太接近被塗面"], ans: 4 },
+      { y: "105", n: 42, q: "危害物圖示之象徵符號為火焰，火焰為黑色或白色，背景為紅色者表示是？", opts: ["有毒性", "腐蝕性", "禁水性", "易燃性"], ans: 4 },
+      { y: "105", n: 43, q: "不飽和聚酯塗料之催化劑與促進劑應如何存放？", opts: ["可放置同一地方", "可隨時混合使用", "要分開放置通風處", "可相疊放置"], ans: 3 },
+      { y: "105", n: 44, q: "紅色加白色時會如何變化？", opts: ["彩度降低", "明度不變", "明度下降", "彩度升高"], ans: 1 },
+      { y: "105", n: 45, q: "空氣霧化型噴槍空氣罩之側(角)孔堵塞時，會發生？", opts: ["噴塗斷斷續續", "噴塗塗料滴漏", "噴塗塗料霧化不良", "噴霧形狀不良現象"], ans: 4 },
+      { y: "105", n: 46, q: "以下之車輛塗裝名詞何者有誤？", opts: ["針孔 Pin Holing", "靜置時間 Flash Time 或 Setting Time", "掩飾噴塗 Fade Out", "失色 Oringe Peel"], ans: 4 },
+      { y: "105", n: 47, q: "補修作業中，有關「雙色塗裝」的敘述，下列何者為正確？", opts: ["噴塗的順序必須與新車相同", "使用防塗用塑性膠帶來實施雙色分界", "當第一色指觸乾燥後，再進行噴塗第二色的防塗", "雙色塗裝的補修，並沒有特別的方法，只是重覆二次的上塗工程"], ans: 2 },
+      { y: "105", n: 48, q: "口徑1.4mm空氣霧化型噴槍尖端應與被面保持距離為？", opts: ["15~25公分", "5~15公分", "30~45公分", "45~60公分"], ans: 1 },
+      { y: "105", n: 49, q: "下列敘述何者有誤？", opts: ["黃色之互補色是藍紫色", "綠色之鄰近色是黃綠色和藍綠色", "紅色之鄰近色是黃紅色和紅紫色", "紅色的互補色是藍色"], ans: 4 },
+      { y: "105", n: 50, q: "下列何種塗料導電性較高？", opts: ["凡立水", "紅色漆", "透明漆", "銀粉漆"], ans: 4 },
+      { y: "105", n: 51, q: "空氣霧化型噴槍的噴幅變化是以何者來調整？", opts: ["噴槍噴塗開關壓鈕", "空氣罩的中心孔", "空氣流量鈕", "空氣罩的側孔"], ans: 4 },
+      { y: "105", n: 52, q: "曼氏(Munsell)記號 YR 表示？", opts: ["綠藍", "黃紅", "黃藍", "綠紅"], ans: 2 },
+      { y: "105", n: 53, q: "塗裝作業代號 4C3B 是指？", opts: ["四次清潔三次鈑金", "四次烘烤三次噴塗", "四次噴塗三次烘烤", "四進廠三次回廠"], ans: 3 },
+      { y: "105", n: 54, q: "於一定溫度下雖無火種，而溶劑或塗料自然發火燃燒之最低溫度稱為？", opts: ["凝固點", "發火點", "沸點", "融點"], ans: 2 },
+      { y: "105", n: 55, q: "噴塗銀粉漆如果粘度太高，乾燥後色彩會較？", opts: ["較深", "沒變化", "渾濁", "較淺"], ans: 1 },
+      { y: "105", n: 56, q: "無氣式塗裝機的噴槍與被塗物的噴塗距離是幾公分最適當？", opts: ["80~100cm", "30~40cm", "20~30cm", "10~20cm"], ans: 2 },
+      { y: "105", n: 57, q: "每一道底漆或面漆都必須要有自然乾燥時間使溶劑揮發，如因省略掉時，則很容易發生？", opts: ["魚眼(火山口)", "針孔", "起霧", "橘皮"], ans: 2 },
+      { y: "105", n: 58, q: "pH值為7表示該物質為？", opts: ["強鹼", "強酸", "中性", "弱酸"], ans: 3 },
+      { y: "105", n: 59, q: "硝化纖維素屬於下列何種物質？", opts: ["刺激性物質", "爆炸性物質", "致癌物質", "氧化性物質"], ans: 2 },
+      { y: "105", n: 60, q: "噴塗面漆前，乾磨以何種砂紙最適當？", opts: ["#120", "#400", "#80", "#240"], ans: 2 },
+
+      // 106 年度單選題 1~60
+      { y: "106", n: 1, q: "揮發氧化聚合物乾燥至塗料之塗膜形成成份，是與空氣中的何種氣體進行架橋作用而發生聚合反應？", opts: ["氧", "氫", "氮", "氦"], ans: 1 },
+      { y: "106", n: 2, q: "塗膜層中的珍珠銀粉粒子發生泛色有些來自於？", opts: ["稀釋劑太快乾", "銀粉面漆噴塗粘度太低", "銀粉面漆噴塗粘度太過高", "銀粉面漆未乾燥再加上濕噴透明漆導致"], ans: 4 },
+      { y: "106", n: 3, q: "H.S 高固體塗料需噴塗幾道才可達到50微米？", opts: ["依技術手冊施工", "一道", "二道", "三道"], ans: 1 },
+      { y: "106", n: 4, q: "於水性塗料之噴塗時，應特別注重？", opts: ["噴烤房之大小尺寸", "空氣的流速", "噴塗壓力", "噴烤房之過濾系統"], ans: 2 },
+      { y: "106", n: 5, q: "檢視往復式空氣壓縮機V皮帶之撓曲度應達到？", opts: ["5~10mm", "5mm以下", "10~15mm", "15~20mm"], ans: 4 },
+      { y: "106", n: 6, q: "有機溶劑最易傷害人體之何處？", opts: ["心臟", "肝臟", "胃", "肺臟"], ans: 2 },
+      { y: "106", n: 7, q: "下列何者為石墨色的特徵？", opts: ["正面看帶微黃色側面看帶藍色調", "側面看閃爍光輝看不見可看出顏料的真實色故側面明度較正面低", "具有鑽石散發出來的光輝和立體感", "在陽光直射下會反射出特殊的光彩而在陰暗處像素色漆顏色"], ans: 4 },
+      { y: "106", n: 8, q: "通風不充分之室內作業場所，係指室內對外開口面積未達底面積之多少？", opts: ["三十分之一", "十分之一", "二十分之一", "四十分之一"], ans: 3 },
+      { y: "106", n: 9, q: "刷塗比噴塗的顏色？", opts: ["明亮", "沒變化", "深", "淺"], ans: 3 },
+      { y: "106", n: 10, q: "夏天時誤用了寒冬使用的稀釋液時，會出現下列之何種現象？", opts: ["塗膜內層無法乾燥致軟化下地", "塗膜表面白化", "塗膜垂流不易乾燥", "稀釋液揮發離去速度太慢"], ans: 2 },
+      { y: "106", n: 11, q: "某鷹架公司承包營造廠之大樓新建工程之外牆施工架組裝部分，施工時發生鷹架公司所僱勞工墜落死亡職業災害，依勞動基準法規定，職業災害之補償責任敘述何者正確？", opts: ["應看是誰有過失時才需負責", "應全由營造廠負責", "由縣市政府負全責", "應由營造廠與鷹架公司連帶負責"], ans: 4 },
+      { y: "106", n: 12, q: "空氣霧化型噴槍空氣罩內噴嘴之中心孔堵塞時，會發生？", opts: ["噴塗塗料無法噴出", "噴塗塗料滴漏", "噴塗斷斷續續", "噴霧形狀不良現象"], ans: 1 },
+      { y: "106", n: 13, q: "水性塗料是以何種成份當稀釋液？", opts: ["酒精", "甲苯", "水", "乙酸乙酯"], ans: 3 },
+      { y: "106", n: 14, q: "塗裝時發生垂流之原因之一為？", opts: ["塗料噴嘴口太小", "噴槍太接近被塗面", "噴槍移動太快", "塗料噴塗吐出量太少"], ans: 2 },
+      { y: "106", n: 15, q: "利用外界的自然風力及室內外的溫度差異原理達到換氣目的，稱為？", opts: ["密閉設備", "局部排氣裝置", "整體換氣裝置", "自然換氣"], ans: 4 },
+      { y: "106", n: 16, q: "銀粉色漆未乾燥時的面漆，比乾燥時的面漆顏色？", opts: ["較淺", "較深", "一樣", "較亮"], ans: 2 },
+      { y: "106", n: 17, q: "彎曲面的補土塗抹應如何處理？", opts: ["含車身線的部位，最好分兩次塗抹補土", "在表面塗抹較厚的補土，之後再研磨成彎曲的形狀", "在補土區域的邊緣塗抹較薄的補土", "使用刮板順著鋼板的形狀塗抹補土"], ans: 1 },
+      { y: "106", n: 18, q: "微調時可使用適當的何種色母以消除紅、紫色彩度？", opts: ["黃色", "綠色", "白色", "銀粉"], ans: 2 },
+      { y: "106", n: 19, q: "塗膜乾燥時，靜置時間不足易造成塗膜？", opts: ["垂流", "橘子皮", "起痱子", "剝落"], ans: 3 },
+      { y: "106", n: 20, q: "僱用勞工時，應於何時實施體格檢查？", opts: ["僱用後二年", "僱用後三年", "僱用前", "僱用後一年"], ans: 3 },
+      { y: "106", n: 21, q: "作業溫度愈高，噴塗黏度應如何調整方可作業？", opts: ["調高", "相同", "無關", "調低"], ans: 4 },
+      { y: "106", n: 22, q: "三原色中，任二色相加的結果為？", opts: ["第四次色", "第三次色", "第二次色", "第一次色"], ans: 3 },
+      { y: "106", n: 23, q: "顏料是一種粉狀物質，將它們相互連接的物質是？", opts: ["添加劑", "分散劑", "溶劑", "樹脂"], ans: 4 },
+      { y: "106", n: 24, q: "為避免不良化學反應，二液型塗料添加順序應當是？", opts: ["主劑添加硬化劑攪拌後，再添加稀釋劑攪拌", "主劑添加稀釋劑攪拌後，再添加硬化劑攪拌", "硬化劑添加稀釋劑加攪拌後，再添加主劑", "主劑、硬化劑、稀釋劑同時加入攪拌"], ans: 1 },
+      { y: "106", n: 25, q: "不飽和聚酯補土(俗稱塑膠土)刮塗的標準厚度應在多少以下？", opts: ["3吋", "3厘米", "30厘米", "30吋"], ans: 2 },
+      { y: "106", n: 26, q: "下列何者非屬特別危害健康作業？", opts: ["噪音作業", "高架作業", "游離輻射作業", "異常氣壓作業"], ans: 2 },
+      { y: "106", n: 27, q: "二液型塗料混合攪拌放置一段時間後，發覺表面結皮時應如何處理？", opts: ["除掉結皮充分攪拌後才可塗裝", "除掉結皮即可塗裝", "須更換塗料重新調配", "立刻充分攪拌後才可塗裝"], ans: 3 },
+      { y: "106", n: 28, q: "新車乾燥設備二合一式前半段是採用？", opts: ["遠紅外線式", "熱風式", "電熱式", "混合加熱式"], ans: 1 },
+      { y: "106", n: 29, q: "空氣霧化型傳統式噴槍噴塗時，一般噴幅調整約為？", opts: ["2.0~2.5cm", "20~25cm", "2.0~2.5in", "20~25in"], ans: 2 },
+      { y: "106", n: 30, q: "有機溶劑作業特殊健康檢查，應多久實施一次？", opts: ["二年", "六個月", "一年", "三年"], ans: 3 },
+      { y: "106", n: 31, q: "補修施工流程中，羽狀邊的研磨寬度為？", opts: ["4~5公分", "1~3公分", "4~5公厘", "1~3公厘"], ans: 1 },
+      { y: "106", n: 32, q: "珍珠色的顏色為半透明性，其原始材料為？", opts: ["雲母", "鋅粉", "貝類粉末", "氧化鐵"], ans: 1 },
+      { y: "106", n: 33, q: "防止噪音引起之危害宜使用下列何種防護具？", opts: ["遮光眼鏡", "耳塞、耳罩", "頭巾", "橡膠手套"], ans: 2 },
+      { y: "106", n: 34, q: "記者得知A公司一個月內將有大的併購案且股價將飆升，可以立刻購買該公司股票嗎？", opts: ["不可以，屬於內線消息，必須保持記者之操守", "可以，這是我努力獲得的消息", "可以，不賺白不賺", "可以，有錢大家賺"], ans: 1 },
+      { y: "106", n: 35, q: "塗膜的形成過程中，利用物理變化者稱為？", opts: ["乾燥", "結晶", "聚合", "架橋"], ans: 1 },
+      { y: "106", n: 36, q: "下列何者是遠紅外線式的優點？", opts: ["昇溫快", "不易產生針孔和裂縫", "不會導致塗膜表面變色", "熱效率高"], ans: 2 },
+      { y: "106", n: 37, q: "作業環境溫度越高時噴塗黏度會如何？", opts: ["無關", "愈低", "相同", "越高"], ans: 2 },
+      { y: "106", n: 38, q: "測量塗料黏度單位為？", opts: ["微米 µm", "百分比 %", "公克 g", "秒 sec"], ans: 4 },
+      { y: "106", n: 39, q: "噴塗時，發生垂流最可能的原因是？", opts: ["空氣壓力太大", "膜厚太薄", "塗料黏度太高", "噴塗運行重疊過多"], ans: 4 },
+      { y: "106", n: 40, q: "無氣式噴塗之塗料噴出量比空氣式噴塗較？", opts: ["因塗料而異", "少", "一樣", "多"], ans: 4 },
+      { y: "106", n: 41, q: "職業安全衛生法的主管機關，在中央為？", opts: ["勞動部", "行政院公共工程委員會", "衛生福利部", "行政院原子能委員會"], ans: 1 },
+      { y: "106", n: 42, q: "顏色大紅與粉紅屬於同何種屬性？", opts: ["色相", "彩度", "明度", "亮度"], ans: 1 },
+      { y: "106", n: 43, q: "中塗漆的一個重要功能是填補消除補土研磨後的？", opts: ["磨痕", "不乾性", "剝離", "龜裂"], ans: 1 },
+      { y: "106", n: 44, q: "以聚異氰酸酯為硬化劑的二液型底漆是？", opts: ["拉卡底漆", "中塗底漆", "環氧底漆", "伐鏽底漆"], ans: 2 },
+      { y: "106", n: 45, q: "如需使用砂紙研磨整平後再進行研磨膏塗膜表面(拋光)處理時，最終應選用何種砂紙較為適當以提高拋光處理效率？", opts: ["#800", "#1000", "#600", "#1500"], ans: 4 },
+      { y: "106", n: 46, q: "底漆發生全面針孔之主要原因為？", opts: ["空氣含有油脂", "前處理不良", "溶劑揮發速度不當", "素材表面不乾淨"], ans: 3 },
+      { y: "106", n: 47, q: "有關向公務機關「請託關說」行為之敘述，下列何者不正確？", opts: ["要求制訂徇私之特殊規格，以利取得獨家議價權利，進而藉機獲取利益是違法之請託關說", "不當請託關說有可能涉及刑事責任", "請民意代表向機關爭取採購標案，是選民服務的一種，並非請託關說", "請託關說是指其內容涉及機關業務具體事項之決定或執行，且因該事項之決定或執行致有不當影響特定權利義務之虞者"], ans: 3 },
+      { y: "106", n: 48, q: "鋁粉屬於下列何種物質？", opts: ["引火性物質", "氧化性物質", "著火性物質", "爆炸性物質"], ans: 3 },
+      { y: "106", n: 49, q: "砂紙番號越大，其研磨顆粒會如何？", opts: ["越尖銳", "無關", "越大", "越小"], ans: 4 },
+      { y: "106", n: 50, q: "何種添加劑是專用來防止塗膜被微生物侵害？", opts: ["乳化劑", "防腐劑", "防黴劑", "防垂流劑"], ans: 3 },
+      { y: "106", n: 51, q: "身為公司員工必須維護公司利益，下列何者是正確的工作態度或行為？", opts: ["施工時不顧品質，以省時、省料為首要考量", "將公司逾期的產品更改標籤", "工作時謹守本分，以積極態度解決問題", "服務時首先考慮公司的利益，然後再考量顧客權益"], ans: 3 },
+      { y: "106", n: 52, q: "噴烤房最佳作業條件為？", opts: ["低溫高濕無塵", "高溫高濕無塵", "常溫低濕無塵", "低溫低濕無塵"], ans: 3 },
+      { y: "106", n: 53, q: "不肖業者透過問卷來蒐集個人資料，且未經同意轉賣給他人圖利，違犯下列何種法令？", opts: ["公司法", "專利法", "商標法", "個資法"], ans: 4 },
+      { y: "106", n: 54, q: "使用封底漆最主要功能為？", opts: ["隔離", "防止補土凹痕", "填孔", "整平"], ans: 1 },
+      { y: "106", n: 55, q: "塗膜的硬度達到最佳條件是在塗膜何種狀態？", opts: ["完全硬化乾燥", "不粘塵乾燥", "指觸乾燥", "硬化乾燥"], ans: 1 },
+      { y: "106", n: 56, q: "事業單位之勞工代表如何產生？", opts: ["由勞工輪流擔任之", "由產業工會推派之", "由企業工會推派之", "由勞資雙方協議推派之"], ans: 3 },
+      { y: "106", n: 57, q: "為了防止噴烤房發生亂流，常用何者改善？", opts: ["擾流板", "天花板", "導流板", "水流板"], ans: 3 },
+      { y: "106", n: 58, q: "配方中的色母種類過多比較會影響？", opts: ["色相", "彩度", "光澤度", "明度"], ans: 2 },
+      { y: "106", n: 59, q: "若底漆為熱塑型或可溶解塗料底時，如果要噴聚氨基甲酸酯(PU)塗料，應作何處理？", opts: ["噴中塗漆", "噴二液型專用隔離漆", "噴防銹底漆", "噴塗面漆"], ans: 2 },
+      { y: "106", n: 60, q: "使用下列何組色料可以大致調出色立體中的顏色？", opts: ["綠、黃、紅、黑、白", "白、黑、橙、黃、藍", "白、黑、紅、黃、藍", "白、黑、紫、黃、橘"], ans: 3 }
+    ];
+
+    const CIRCLES = ["①", "②", "③", "④"];
+    let mode = "read";
+    const userAnswers = {};
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      document.getElementById("btnReadMode").classList.toggle("active", mode === "read");
+      document.getElementById("btnQuizMode").classList.toggle("active", mode === "quiz");
+      render();
+    }
+
+    function pickAnswer(key, idx) {
+      userAnswers[key] = idx;
+      render();
+    }
+
+    function render() {
+      const yearVal = document.getElementById("yearFilter").value;
+      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = RAW_DATA.filter(item => {
+        const matchYear = yearVal === "ALL" || item.y === yearVal;
+        const ansText = item.opts[item.ans - 1] || "";
+        const hay = `${item.y} ${item.n} ${item.q} ${item.opts.join(" ")} ${ansText}`.toLowerCase();
+        return matchYear && (!kw || hay.includes(kw));
+      });
+
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById("statsBar").innerHTML = `
+        <span>顯示題數：<strong>${filtered.length}</strong> / ${RAW_DATA.length} 題</span>
+        <span>目前模式：<strong>${mode === "read" ? "正解閱讀模式" : "作答練習模式"}</strong></span>
+        ${mode === "quiz" ? `<span>已作答：<strong>${answeredCount}</strong> 題</span>` : ""}
+      `;
+
+      const listEl = document.getElementById("questionList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card">查無符合條件的題目，請調整年度或關鍵字。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const key = `${item.y}-${item.n}`;
+        const ansIdx = item.ans;
+        const ansLabel = CIRCLES[ansIdx - 1];
+        const ansContent = item.opts[ansIdx - 1];
+        const picked = userAnswers[key];
+
+        const optsHtml = item.opts.map((optText, i) => {
+          const num = i + 1;
+          let cls = "opt";
+          if (mode === "read" && num === ansIdx) {
+            cls += " correct";
+          } else if (mode === "quiz" && picked) {
+            if (num === ansIdx) cls += " correct";
+            else if (num === picked && picked !== ansIdx) cls += " wrong";
+          }
+          const disabled = mode === "read" ? "disabled" : "";
+          return `<button class="${cls}" ${disabled} onclick="pickAnswer('${key}', ${num})">${CIRCLES[i]} ${optText}</button>`;
+        }).join("");
+
+        const showAnswerBox = mode === "read" || Boolean(picked);
+        const answerBoxHtml = showAnswerBox
+          ? `<div class="answer-box">正確答案：<strong>${ansLabel} ${ansContent}</strong></div>`
+          : "";
+
+        return `
+          <article class="card">
+            <div class="q-meta">
+              <span>${item.y} 年度 · 單選第 ${item.n} 題</span>
+              <span>${mode === "read" ? "正解直讀" : (picked ? (picked === ansIdx ? "答對" : "再看一次正解") : "尚未作答")}</span>
+            </div>
+            <div class="q-text">${item.n}. ${item.q}</div>
+            <div class="opts">${optsHtml}</div>
+            ${answerBoxHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    render();
+  </script>
 </body>
 </html>
